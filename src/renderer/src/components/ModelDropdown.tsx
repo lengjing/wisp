@@ -19,7 +19,7 @@ const ModelDropdown: React.FC<ModelDropdownProps> = ({ selectedModel, onModelCha
   ];
 
   return (
-    <div className="model-dropdown-container">
+    <div className="vs-model-dropdown">
       <Dropdown
         options={modelOptions}
         selectedValue={selectedModel}

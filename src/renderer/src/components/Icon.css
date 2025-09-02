@@ -1,12 +1,12 @@
 /* Reusable icon styles */
-.vscode-icon {
+.vs-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--vscode-foreground);
+  color: var(--vs-foreground);
 }
 
-.vscode-icon svg {
+.vs-icon svg {
   width: 100%;
   height: 100%;
 }

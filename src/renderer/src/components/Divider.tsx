@@ -7,12 +7,12 @@ interface DividerProps {
   style?: React.CSSProperties;
 }
 
-const Divider: React.FC<DividerProps> = ({ 
-  variant = 'horizontal', 
-  className = '', 
-  style 
+const Divider: React.FC<DividerProps> = ({
+  variant = 'horizontal',
+  className = '',
+  style
 }) => {
-  const baseClasses = `vscode-divider vscode-divider--${variant}`;
+  const baseClasses = `vs-divider vs-divider--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

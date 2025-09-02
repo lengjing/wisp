@@ -1,18 +1,14 @@
 /* Reusable divider styles */
-.vscode-divider {
-  background-color: var(--vscode-panel-border);
+.vs-divider {
+  background-color: var(--vs-panel-border);
 }
 
-.vscode-divider--horizontal {
+.vs-divider--horizontal {
   height: 1px;
   width: 100%;
-  margin: 0;
-  opacity: 0.4;
 }
 
-.vscode-divider--vertical {
+.vs-divider--vertical {
   width: 1px;
   height: 100%;
-  margin: 0;
-  opacity: 0.4;
 }

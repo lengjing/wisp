@@ -1,4 +1,4 @@
-.dropdown {
+.vs-dropdown {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -15,34 +15,34 @@
   transition: background-color 0.1s ease;
 }
 
-.dropdown:hover {
+.vs-dropdown:hover {
   background-color: var(--vscode-button-hoverBackground);
 }
 
-.dropdown:focus {
+.vs-dropdown:focus {
   outline: 1px solid var(--vscode-inputOption-activeBorder);
   outline-offset: -1px;
   background-color: var(--vscode-button-background);
 }
 
-.dropdown:focus-visible {
+.vs-dropdown:focus-visible {
   outline: 1px solid var(--vscode-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.dropdown-label {
+.vs-dropdown__label {
   font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.dropdown-icon {
+.vs-dropdown__icon {
   flex-shrink: 0;
   margin-left: 4px;
 }
 
-.dropdown-menu {
+.vs-dropdown__menu {
   position: absolute;
   bottom: 100%;
   left: 0;
@@ -57,7 +57,7 @@
   outline: none;
 }
 
-.dropdown-option {
+.vs-dropdown__option {
   padding: 4px 10px;
   display: flex;
   justify-content: space-between;
@@ -68,27 +68,27 @@
   transition: background-color 0.1s ease;
 }
 
-.dropdown-option:hover {
+.vs-dropdown__option:hover {
   background-color: var(--vscode-button-hoverBackground);
 }
 
-.dropdown-option:focus {
+.vs-dropdown__option:focus {
   background-color: var(--vscode-button-background);
   outline: 1px solid var(--vscode-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.dropdown-option.selected {
+.vs-dropdown__option.selected {
   background-color: var(--vscode-button-background);
 }
 
-.dropdown-option.selected:focus {
+.vs-dropdown__option.selected:focus {
   background-color: var(--vscode-button-background);
   outline: 1px solid var(--vscode-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.dropdown-option-text {
+.vs-dropdown__option-text {
   font-size: 13px;
   flex-grow: 1;
   white-space: nowrap;
@@ -96,14 +96,14 @@
   text-overflow: ellipsis;
 }
 
-.dropdown-option-shortcut {
+.vs-dropdown__option-shortcut {
   font-size: 11px;
   color: var(--vscode-input-placeholderForeground);
   margin-left: 16px;
   flex-shrink: 0;
 }
 
-.dropdown-option-divider {
+.vs-dropdown__option-divider {
   height: 1px;
   background-color: var(--vscode-panel-border);
   margin: 4px 0;

@@ -12,7 +12,7 @@ const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseClasses = `vscode-button vscode-button--${variant}`;
+  const baseClasses = `vs-button vs-button--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

@@ -12,7 +12,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   className = '',
   style
 }) => {
-  const baseClasses = `vscode-spinner vscode-spinner--${size}`;
+  const baseClasses = `vs-spinner vs-spinner--${size}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

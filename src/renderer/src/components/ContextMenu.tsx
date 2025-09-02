@@ -49,7 +49,7 @@ const ContextMenu: React.FC<ContextMenuProps> = ({ x, y, options, onClose }) => 
 
   return (
     <div
-      className="context-menu"
+      className="vs-context-menu"
       ref={menuRef}
       style={{
         position: 'fixed',
@@ -60,11 +60,11 @@ const ContextMenu: React.FC<ContextMenuProps> = ({ x, y, options, onClose }) => 
     >
       {options.map((option, index) => (
         option.separator ? (
-          <div key={index} className="context-menu-divider" />
+          <div key={index} className="vs-context-menu__divider" />
         ) : (
           <div
             key={index}
-            className={`context-menu-item ${option.disabled ? 'disabled' : ''}`}
+            className={`vs-context-menu__item ${option.disabled ? 'disabled' : ''}`}
             onClick={() => handleOptionClick(option)}
             role={option.disabled ? 'menuitem' : 'menuitem'}
             aria-disabled={option.disabled}

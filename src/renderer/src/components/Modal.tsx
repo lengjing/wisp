@@ -59,7 +59,7 @@ const Modal: React.FC<ModalProps> = ({
 
   if (!isOpen) return null;
 
-  const baseClasses = `vscode-modal`;
+  const baseClasses = `vs-modal`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
@@ -69,18 +69,18 @@ const Modal: React.FC<ModalProps> = ({
       aria-modal="true"
       aria-labelledby={titleId}
     >
-      <div className="vscode-modal-overlay" />
+      <div className="vs-modal-overlay" />
       <Card
         ref={modalRef}
-        className="vscode-modal-content"
+        className="vs-modal-content"
         variant="elevated"
         tabIndex={-1}
       >
-        <div className="vscode-modal-header">
+        <div className="vs-modal-header">
           <Text variant="subheading" id={titleId}>{title}</Text>
           <Button
             variant="icon"
-            className="vscode-modal-close"
+            className="vs-modal-close"
             onClick={onClose}
             aria-label="Close"
           >
@@ -89,11 +89,11 @@ const Modal: React.FC<ModalProps> = ({
             </svg>
           </Button>
         </div>
-        <div className="vscode-modal-body">
+        <div className="vs-modal-body">
           {children}
         </div>
         {actions && (
-          <div className="vscode-modal-footer">
+          <div className="vs-modal-footer">
             {actions}
           </div>
         )}

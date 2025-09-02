@@ -42,7 +42,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     };
   }, []);
 
-  const baseClasses = `vscode-tooltip vscode-tooltip--${position}`;
+  const baseClasses = `vs-tooltip vs-tooltip--${position}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
@@ -59,7 +59,7 @@ const Tooltip: React.FC<TooltipProps> = ({
       {visible && (
         <div
           ref={tooltipRef}
-          className="vscode-tooltip-content"
+          className="vs-tooltip-content"
           id={tooltipId}
           role="tooltip"
           aria-hidden={!visible}

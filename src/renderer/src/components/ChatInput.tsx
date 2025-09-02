@@ -11,6 +11,7 @@ import {
 } from './icons/Icons';
 import Button from './Button';
 import Input from './Input';
+import PromptSuggestions from './PromptSuggestions';
 import './ChatInput.css';
 
 interface ChatInputProps {
@@ -23,6 +24,9 @@ interface ChatInputProps {
 const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent, onAgentChange }) => {
   const [inputValue, setInputValue] = useState('');
   const [selectedModel, setSelectedModel] = useState('gpt-4.1');
+  const [showPromptSuggestions, setShowPromptSuggestions] = useState(false);
+  const [promptTriggerChar, setPromptTriggerChar] = useState<'#' | '@' | '/'>('#');
+  const [promptPosition, setPromptPosition] = useState({ x: 0, y: 0 });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const addContextButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -44,9 +48,113 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
     setInputValue('');
   };
 
+  // Handle prompt suggestion selection
+  const handlePromptSelect = (suggestion: any) => {
+    if (textareaRef.current) {
+      const cursorPosition = textareaRef.current.selectionStart;
+      const textBefore = inputValue.substring(0, cursorPosition);
+      const textAfter = inputValue.substring(cursorPosition);
+
+      // Find the last trigger character position
+      const lastTriggerIndex = Math.max(
+        textBefore.lastIndexOf('#'),
+        textBefore.lastIndexOf('@'),
+        textBefore.lastIndexOf('/')
+      );
+
+      // Replace from the trigger character to the cursor position
+      const newText = textBefore.substring(0, lastTriggerIndex + 1) + suggestion.label + ' ' + textAfter;
+      setInputValue(newText);
+
+      // Set cursor position after the inserted text
+      setTimeout(() => {
+        if (textareaRef.current) {
+          const newPosition = lastTriggerIndex + suggestion.label.length + 2;
+          textareaRef.current.selectionStart = newPosition;
+          textareaRef.current.selectionEnd = newPosition;
+          textareaRef.current.focus();
+        }
+      }, 0);
+    }
+
+    setShowPromptSuggestions(false);
+  };
+
+  // Handle input change with prompt detection
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    setInputValue(value);
+
+    if (textareaRef.current) {
+      const cursorPosition = e.target.selectionStart;
+      const textBeforeCursor = value.substring(0, cursorPosition);
+
+      // Check if we should show prompt suggestions
+      if (textBeforeCursor.length > 0) {
+        const lastChar = textBeforeCursor.charAt(textBeforeCursor.length - 1);
+        const isTriggerChar = lastChar === '#' || lastChar === '@' || lastChar === '/';
+
+        // Check if the trigger character is at the beginning or after a space
+        const isAtWordBoundary = textBeforeCursor.length === 1 ||
+          /\s/.test(textBeforeCursor.charAt(textBeforeCursor.length - 2));
+
+        if (isTriggerChar && isAtWordBoundary) {
+          setPromptTriggerChar(lastChar as '#' | '@' | '/');
+
+          // Calculate position for the suggestions dropdown
+          const textarea = textareaRef.current;
+          const textBefore = value.substring(0, cursorPosition);
+          const lines = textBefore.split('\n');
+          const currentLine = lines[lines.length - 1];
+
+          // Create a temporary span to measure text width
+          const tempSpan = document.createElement('span');
+          tempSpan.style.font = getComputedStyle(textarea).font;
+          tempSpan.style.visibility = 'hidden';
+          tempSpan.style.position = 'absolute';
+          tempSpan.style.whiteSpace = 'pre';
+          tempSpan.textContent = currentLine;
+          document.body.appendChild(tempSpan);
+
+          const textWidth = tempSpan.offsetWidth;
+          const lineHeight = parseInt(getComputedStyle(textarea).lineHeight);
+          const lineNumber = lines.length;
+
+          document.body.removeChild(tempSpan);
+
+          const rect = textarea.getBoundingClientRect();
+          const scrollTop = textarea.scrollTop;
+
+          setPromptPosition({
+            x: rect.left + textWidth,
+            y: rect.top + (lineNumber * lineHeight) - scrollTop
+          });
+
+          setShowPromptSuggestions(true);
+          return;
+        }
+      }
+
+      // Hide suggestions if not triggered
+      if (showPromptSuggestions) {
+        // Only hide if we're not actively selecting a suggestion
+        const lastSpaceIndex = textBeforeCursor.lastIndexOf(' ');
+        const lastTriggerIndex = Math.max(
+          textBeforeCursor.lastIndexOf('#'),
+          textBeforeCursor.lastIndexOf('@'),
+          textBeforeCursor.lastIndexOf('/')
+        );
+
+        if (lastTriggerIndex < lastSpaceIndex) {
+          setShowPromptSuggestions(false);
+        }
+      }
+    }
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     // Handle Enter key for sending message
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !showPromptSuggestions) {
       e.preventDefault();
       handleSend();
       return;
@@ -72,7 +180,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
     }
 
     // Handle keyboard navigation between action buttons
-    if (e.key === 'Tab' && !e.shiftKey && e.target === textareaRef.current) {
+    if (e.key === 'Tab' && !e.shiftKey && e.target === textareaRef.current && !showPromptSuggestions) {
       // Focus management for action buttons
       e.preventDefault();
       addContextButtonRef.current?.focus();
@@ -118,6 +226,20 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
     }
   };
 
+  // Close prompt suggestions when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (textareaRef.current && !textareaRef.current.contains(event.target as Node)) {
+        setShowPromptSuggestions(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
     <div
       className="vs-chat-input"
@@ -133,7 +255,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
         <Button
           variant="secondary"
           ref={addContextButtonRef}
-          className="add-context-button"
+          className="vs-chat__add-context-button"
           onClick={() => alert('Add context clicked')}
           aria-label="Add context"
           onKeyDown={(e) => handleActionKeyDown(e, 0)}
@@ -142,18 +264,28 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           <span>Add Context...</span>
         </Button>
       </div>
-      <Input
-        ref={textareaRef}
-        variant="textarea"
-        className="vs-chat-textarea"
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
-        onKeyDown={handleKeyDown}
-        placeholder="Ask a question (@ to add context)..."
-        rows={1}
-        aria-label="Chat input"
-        spellCheck={false}
-      />
+      <div style={{ position: 'relative' }}>
+        <Input
+          ref={textareaRef}
+          variant="textarea"
+          className="vs-chat-textarea"
+          value={inputValue}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          placeholder="Add context (#), extensions (@), commands (/)"
+          rows={1}
+          aria-label="Chat input"
+          spellCheck={false}
+        />
+        {showPromptSuggestions && (
+          <PromptSuggestions
+            triggerChar={promptTriggerChar}
+            onSelect={handlePromptSelect}
+            position={promptPosition}
+            onClose={() => setShowPromptSuggestions(false)}
+          />
+        )}
+      </div>
       <div className="vs-chat-footer">
         <Dropdown
           options={agentOptions}

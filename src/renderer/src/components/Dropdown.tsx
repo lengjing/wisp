@@ -1,7 +1,21 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDownIcon } from './icons/Icons';
-import { DropdownOption, DropdownProps } from './Dropdown.types';
 import './Dropdown.css';
+
+interface DropdownOption {
+  value: string;
+  label: string;
+  shortcut?: string;
+}
+
+interface DropdownProps {
+  options: DropdownOption[];
+  selectedValue: string;
+  onSelect: (value: string) => void;
+  placeholder?: string;
+  showConfigureOption?: boolean;
+  onConfigureClick?: () => void;
+}
 
 const Dropdown: React.FC<DropdownProps> = ({
   options,
@@ -112,7 +126,7 @@ const Dropdown: React.FC<DropdownProps> = ({
 
   return (
     <div
-      className="dropdown"
+      className="vs-dropdown"
       onClick={() => setShowDropdown(!showDropdown)}
       ref={dropdownRef}
       tabIndex={0}
@@ -121,10 +135,10 @@ const Dropdown: React.FC<DropdownProps> = ({
       role="button"
       aria-expanded={showDropdown}
     >
-      <span className="dropdown-label">{selectedOption?.label || placeholder}</span>
-      <ChevronDownIcon width={12} height={12} className="dropdown-icon" />
+      <span className="vs-dropdown__label">{selectedOption?.label || placeholder}</span>
+      <ChevronDownIcon width={12} height={12} className="vs-dropdown__icon" />
       {showDropdown && (
-        <div className="dropdown-menu" role="menu">
+        <div className="vs-dropdown__menu" role="menu">
           {options.map((option, index) => (
             <div
               key={option.value}
@@ -133,7 +147,7 @@ const Dropdown: React.FC<DropdownProps> = ({
                   optionRefs.current[index] = el;
                 }
               }}
-              className={`dropdown-option ${selectedValue === option.value ? 'selected' : ''}`}
+              className={`vs-dropdown__option ${selectedValue === option.value ? 'selected' : ''}`}
               onClick={(e) => {
                 e.stopPropagation();
                 handleSelect(option.value);
@@ -143,22 +157,22 @@ const Dropdown: React.FC<DropdownProps> = ({
               aria-selected={selectedValue === option.value}
               tabIndex={-1}
             >
-              <span className="dropdown-option-text">{option.label}</span>
+              <span className="vs-dropdown__option-text">{option.label}</span>
               {option.shortcut && (
-                <span className="dropdown-option-shortcut">{option.shortcut}</span>
+                <span className="vs-dropdown__option-shortcut">{option.shortcut}</span>
               )}
             </div>
           ))}
           {showConfigureOption && (
             <>
-              <div className="dropdown-option-divider" role="separator"></div>
+              <div className="vs-dropdown__option-divider" role="separator"></div>
               <div
                 ref={(el) => {
                   if (el) {
                     optionRefs.current[options.length] = el;
                   }
                 }}
-                className="dropdown-option"
+                className="vs-dropdown__option"
                 onClick={(e) => {
                   e.stopPropagation();
                   if (onConfigureClick) {
@@ -181,7 +195,7 @@ const Dropdown: React.FC<DropdownProps> = ({
                 role="menuitem"
                 tabIndex={-1}
               >
-                <span className="dropdown-option-text">Configure Modes...</span>
+                <span className="vs-dropdown__option-text">Configure Modes...</span>
               </div>
             </>
           )}

@@ -1,32 +1,32 @@
 /* Reusable text styles */
-.vscode-text {
+.vs-text {
   color: var(--vscode-foreground);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-.vscode-text--heading {
+.vs-text--heading {
   font-size: 20px;
   font-weight: 400;
   margin: 0 0 8px 0;
 }
 
-.vscode-text--subheading {
+.vs-text--subheading {
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 4px 0;
 }
 
-.vscode-text--body {
+.vs-text--body {
   font-size: 13px;
   line-height: 1.5;
 }
 
-.vscode-text--caption {
+.vs-text--caption {
   font-size: 12px;
   color: var(--vscode-input-placeholderForeground);
 }
 
-.vscode-text--small {
+.vs-text--small {
   font-size: 11px;
   color: var(--vscode-input-placeholderForeground);
 }

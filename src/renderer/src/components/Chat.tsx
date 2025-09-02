@@ -210,8 +210,17 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
         case 'clear':
           setMessages([]);
           return;
+        case 'generate':
+          response = `I'll generate code based on your request: ${commandArgs}\n\nHere's a sample implementation:\n\n\`\`\`typescript\n// Your generated code would go here\nconsole.log("Hello, world!");\n\`\`\``;
+          break;
+        case 'test':
+          response = `I'll generate unit tests for: ${commandArgs}\n\nHere's a sample test:\n\n\`\`\`typescript\ndescribe('${commandArgs}', () => {\n  it('should work correctly', () => {\n    // Your test implementation\n    expect(true).toBe(true);\n  });\n});\n\`\`\``;
+          break;
+        case 'refactor':
+          response = `I'll help refactor your code: ${commandArgs}\n\nHere are some suggestions:\n1. Extract complex logic into separate functions\n2. Use more descriptive variable names\n3. Remove any duplicate code\n4. Consider using design patterns where appropriate`;
+          break;
         default:
-          response = `Unknown command: ${commandName}. Available commands: /terminal, /explain, /fix, /commit, /clear`;
+          response = `Unknown command: ${commandName}. Available commands: /terminal, /explain, /fix, /commit, /clear, /generate, /test, /refactor`;
       }
 
       const aiMessage: Message = {
@@ -236,7 +245,7 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
 
   return (
     <Container
-      className="chat-container"
+      className="vs-chat"
       style={style}
       ref={chatContainerRef}
       role="main"

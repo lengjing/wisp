@@ -1,8 +1,10 @@
+@import "./Scrollbar.css";
+
 /* Reusable input styles */
-.vscode-input {
-  background-color: var(--vscode-input-background);
-  color: var(--vscode-input-foreground);
-  border: 1px solid var(--vscode-panel-border);
+.vs-input {
+  background-color: var(--vs-input-background);
+  color: var(--vs-input-foreground);
+  border: 1px solid var(--vs-panel-border);
   border-radius: 3px;
   padding: 4px 8px;
   font-family: inherit;
@@ -10,17 +12,17 @@
   outline: none;
 }
 
-.vscode-input:focus {
-  border-color: var(--vscode-inputOption-activeBorder);
+.vs-input:focus {
+  border-color: var(--vs-inputOption-activeBorder);
 }
 
-.vscode-input::placeholder {
-  color: var(--vscode-input-placeholderForeground);
+.vs-input::placeholder {
+  color: var(--vs-input-placeholderForeground);
 }
 
-.vscode-input--textarea {
+.vs-input--textarea {
   background-color: transparent;
-  color: var(--vscode-foreground);
+  color: var(--vs-foreground);
   border: none;
   resize: none;
   font-family: inherit;
@@ -31,9 +33,13 @@
   outline: none;
   box-sizing: border-box;
   overflow-y: auto;
-  caret-color: var(--vscode-inputOption-activeBorder);
+  caret-color: var(--vs-inputOption-activeBorder);
 }
 
-.vscode-input--textarea:focus {
+.vs-input--textarea:focus {
   outline: none;
+}
+
+.vs-input--textarea {
+  composes: vs-scrollbar;
 }

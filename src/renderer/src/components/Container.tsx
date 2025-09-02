@@ -16,7 +16,7 @@ const Container: React.FC<ContainerProps> = ({
   className = '',
   style
 }) => {
-  const baseClasses = `vscode-container vscode-container--${variant} vscode-container--${direction}`;
+  const baseClasses = `vs-container vs-container--${variant} vs-container--${direction}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

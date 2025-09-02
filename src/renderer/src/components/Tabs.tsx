@@ -20,20 +20,20 @@ const Tabs: React.FC<TabsProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState(defaultActiveTab);
 
-  const baseClasses = `vscode-tabs`;
+  const baseClasses = `vs-tabs`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
     <div className={combinedClasses}>
       <div
-        className="vscode-tabs-header"
+        className="vs-tabs-header"
         role="tablist"
         aria-label="Tab navigation"
       >
         {tabs.map((tab) => (
           <button
             key={tab.id}
-            className={`vscode-tab ${activeTab === tab.id ? 'active' : ''}`}
+            className={`vs-tab ${activeTab === tab.id ? 'active' : ''}`}
             onClick={() => setActiveTab(tab.id)}
             role="tab"
             aria-selected={activeTab === tab.id}
@@ -45,11 +45,11 @@ const Tabs: React.FC<TabsProps> = ({
           </button>
         ))}
       </div>
-      <div className="vscode-tabs-content">
+      <div className="vs-tabs-content">
         {tabs.map((tab) => (
           <div
             key={tab.id}
-            className={`vscode-tab-panel ${activeTab === tab.id ? 'active' : ''}`}
+            className={`vs-tab-panel ${activeTab === tab.id ? 'active' : ''}`}
             role="tabpanel"
             aria-labelledby={`tab-${tab.id}`}
             id={`panel-${tab.id}`}

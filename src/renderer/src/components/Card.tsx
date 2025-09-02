@@ -14,7 +14,7 @@ const Card: React.FC<CardProps> = ({
   className = '',
   style
 }) => {
-  const baseClasses = `vscode-card vscode-card--${variant}`;
+  const baseClasses = `vs-card vs-card--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

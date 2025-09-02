@@ -1,0 +1,186 @@
+@import "./Scrollbar.css";
+
+.vs-quick-input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.vs-quick-input-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.vs-quick-input-container {
+  position: relative;
+  width: 600px;
+  max-height: 80vh;
+  background-color: var(--vscode-panel-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 6px;
+  box-shadow: 0 3px 8px var(--vscode-widget-shadow);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.vs-quick-input-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  display: flex;
+  align-items: center;
+}
+
+.vs-quick-input-back-button {
+  background: none;
+  border: none;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  padding: 4px;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+
+.vs-quick-input-back-button:hover {
+  background-color: var(--vscode-button-background);
+}
+
+.vs-quick-input-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vscode-foreground);
+  flex: 1;
+}
+
+.vs-quick-input-filter-container {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.vs-quick-input-filter {
+  width: 100%;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.vs-quick-input-filter:focus {
+  border-color: var(--vscode-inputOption-activeBorder);
+}
+
+.vs-quick-input-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 400px;
+  composes: vs-scrollbar;
+}
+
+.vs-quick-input-item {
+  padding: 6px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-left: 2px solid transparent;
+}
+
+.vs-quick-input-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.vs-quick-input-item.focused {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+}
+
+.vs-quick-input-item-icon {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs-quick-input-item-label {
+  font-size: 13px;
+  flex: 1;
+}
+
+.vs-quick-input-item-description {
+  font-size: 12px;
+  color: var(--vscode-input-placeholderForeground);
+  margin-left: 8px;
+}
+
+.vs-quick-input-item.focused .vs-quick-input-item-description {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vs-quick-input-item-detail {
+  font-size: 11px;
+  color: var(--vscode-input-placeholderForeground);
+  margin-top: 2px;
+}
+
+.vs-quick-input-item.focused .vs-quick-input-item-detail {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.vs-quick-input-separator {
+  height: 1px;
+  background-color: var(--vscode-panel-border);
+  margin: 4px 0;
+}
+
+.vs-quick-input-progress {
+  height: 2px;
+  background-color: var(--vscode-button-background);
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+.vs-quick-input-buttons {
+  display: flex;
+  padding: 8px 12px;
+  border-top: 1px solid var(--vscode-panel-border);
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.vs-quick-input-button {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 2px;
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.vs-quick-input-button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.vs-quick-input-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

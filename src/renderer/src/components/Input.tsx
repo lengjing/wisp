@@ -11,7 +11,7 @@ const Input: React.FC<InputProps> = ({
   className = '',
   ...props
 }) => {
-  const baseClasses = `vscode-input vscode-input--${variant}`;
+  const baseClasses = `vs-input vs-input--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   if (variant === 'textarea') {

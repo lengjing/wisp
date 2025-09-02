@@ -29,7 +29,7 @@
   height: 28px;
 }
 
-.add-context-button {
+.vs-chat__add-context-button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -45,22 +45,22 @@
   transition: all 0.1s ease;
 }
 
-.add-context-button:hover {
+.vs-chat__add-context-button:hover {
   background-color: var(--vscode-button-hoverBackground);
 }
 
-.add-context-button:focus {
+.vs-chat__add-context-button:focus {
   outline: 1px solid var(--vscode-inputOption-activeBorder); /* Blue focus border */
   outline-offset: -1px;
   background-color: var(--vscode-button-background);
 }
 
-.add-context-button:focus-visible {
+.vs-chat__add-context-button:focus-visible {
   outline: 1px solid var(--vscode-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.add-context-button:active {
+.vs-chat__add-context-button:active {
   transform: scale(0.97);
 }
 
@@ -90,7 +90,7 @@
 }
 
 .vs-chat-textarea {
-  composes: vscode-scrollbar;
+  composes: vs-scrollbar;
 }
 
 .vs-chat-footer {

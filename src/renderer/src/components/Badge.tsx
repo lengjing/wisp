@@ -14,7 +14,7 @@ const Badge: React.FC<BadgeProps> = ({
   className = '',
   style
 }) => {
-  const baseClasses = `vscode-badge vscode-badge--${variant}`;
+  const baseClasses = `vs-badge vs-badge--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

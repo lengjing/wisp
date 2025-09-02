@@ -169,12 +169,12 @@ const McpPanel: React.FC = () => {
   };
 
   return (
-    <div className="mcp-panel">
-      <div className="mcp-header">
+    <div className="vs-mcp-panel">
+      <div className="vs-mcp__header">
         <Text variant="heading">Model Coordination Protocol</Text>
       </div>
 
-      <div className="mcp-content">
+      <div className="vs-mcp__content">
         {error && <Alert variant="error" closable onClose={() => setError(null)}>{error}</Alert>}
 
         <Tabs
@@ -183,15 +183,15 @@ const McpPanel: React.FC = () => {
               id: 'tools',
               label: 'Tools',
               content: (
-                <div className="tools-section">
+                <div className="vs-mcp__tools-section">
                   <Text variant="subheading">Available Tools</Text>
                   {tools.length === 0 ? (
                     <Text variant="body">No tools registered</Text>
                   ) : (
-                    <div className="tools-list">
+                    <div className="vs-mcp__tools-list">
                       {tools.map((tool: any) => (
-                        <Card key={tool.id} className="tool-item">
-                          <div className="tool-header">
+                        <Card key={tool.id} className="vs-mcp__tool-item">
+                          <div className="vs-mcp__tool-header">
                             <Text variant="subheading">{tool.name}</Text>
                             <Button
                               onClick={() => handleExecuteTool(tool.id)}
@@ -207,7 +207,7 @@ const McpPanel: React.FC = () => {
                             </Button>
                           </div>
                           <Text variant="body">{tool.description}</Text>
-                          <div className="tool-parameters">
+                          <div className="vs-mcp__tool-parameters">
                             <Text variant="caption"><strong>Parameters:</strong></Text>
                             <pre>{JSON.stringify(tool.parameters, null, 2)}</pre>
                           </div>
@@ -222,15 +222,15 @@ const McpPanel: React.FC = () => {
               id: 'commands',
               label: 'Commands',
               content: (
-                <div className="commands-section">
+                <div className="vs-mcp__commands-section">
                   <Text variant="subheading">Available Commands</Text>
                   {commands.length === 0 ? (
                     <Text variant="body">No commands registered</Text>
                   ) : (
-                    <div className="commands-list">
+                    <div className="vs-mcp__commands-list">
                       {commands.map((command: any) => (
-                        <Card key={command.id} className="command-item">
-                          <div className="command-header">
+                        <Card key={command.id} className="vs-mcp__command-item">
+                          <div className="vs-mcp__command-header">
                             <Text variant="subheading">{command.name}</Text>
                             <Button
                               onClick={() => handleExecuteCommand(command.id)}
@@ -246,9 +246,9 @@ const McpPanel: React.FC = () => {
                             </Button>
                           </div>
                           <Text variant="body">{command.description}</Text>
-                          <div className="command-details">
+                          <div className="vs-mcp__command-details">
                             <Text variant="caption"><strong>Tool:</strong> {command.toolId}</Text>
-                            <div className="command-parameters">
+                            <div className="vs-mcp__command-parameters">
                               <Text variant="caption"><strong>Parameters:</strong></Text>
                               <pre>{JSON.stringify(command.parameters, null, 2)}</pre>
                             </div>
@@ -264,9 +264,9 @@ const McpPanel: React.FC = () => {
               id: 'setup',
               label: 'Setup',
               content: (
-                <div className="setup-section">
-                  <div className="setup-forms">
-                    <Card className="form-section">
+                <div className="vs-mcp__setup-section">
+                  <div className="vs-mcp__setup-forms">
+                    <Card className="vs-mcp__form-section">
                       <Text variant="subheading">Validate Package</Text>
                       <Form onSubmit={handleValidationSubmit}>
                         <Form.Item label="Package Type">
@@ -303,14 +303,14 @@ const McpPanel: React.FC = () => {
                       </Form>
 
                       {validationResult && (
-                        <Card className="validation-result">
+                        <Card className="vs-mcp__validation-result">
                           <Text variant="subheading">Validation Result</Text>
                           <pre>{JSON.stringify(validationResult, null, 2)}</pre>
                         </Card>
                       )}
                     </Card>
 
-                    <Card className="form-section">
+                    <Card className="vs-mcp__form-section">
                       <Text variant="subheading">Setup Server Configuration</Text>
                       <Form onSubmit={handleSetupSubmit}>
                         <Form.Item label="Server Name">
@@ -360,7 +360,7 @@ const McpPanel: React.FC = () => {
                       </Form>
 
                       {setupResult && (
-                        <Card className="setup-result">
+                        <Card className="vs-mcp__setup-result">
                           <Text variant="subheading">Setup Result</Text>
                           <pre>{JSON.stringify(setupResult, null, 2)}</pre>
                         </Card>

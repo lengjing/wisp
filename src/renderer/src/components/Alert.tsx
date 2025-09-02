@@ -18,18 +18,18 @@ const Alert: React.FC<AlertProps> = ({
   onClose,
   className = ''
 }) => {
-  const baseClasses = `vscode-alert vscode-alert--${variant}`;
+  const baseClasses = `vs-alert vs-alert--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
     <div className={combinedClasses} role="alert">
-      <div className="vscode-alert-content">
+      <div className="vs-alert-content">
         <Text variant="body">{children}</Text>
       </div>
       {closable && onClose && (
         <Button
           variant="icon"
-          className="vscode-alert-close"
+          className="vs-alert-close"
           onClick={onClose}
           aria-label="Close alert"
         >

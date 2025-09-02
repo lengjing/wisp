@@ -15,7 +15,7 @@ const Icon: React.FC<IconProps> = ({
 }) => {
   return (
     <div
-      className={`vscode-icon ${className}`.trim()}
+      className={`vs-icon ${className}`.trim()}
       style={{ width, height }}
     >
       {children}

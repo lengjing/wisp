@@ -21,7 +21,7 @@ const Form: React.FC<FormProps> & {
   Item: React.FC<FormItemProps>;
   Actions: React.FC<FormActionsProps>;
 } = ({ children, className = '', ...props }) => {
-  const baseClasses = `vscode-form`;
+  const baseClasses = `vs-form`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
@@ -32,19 +32,19 @@ const Form: React.FC<FormProps> & {
 };
 
 const FormItem: React.FC<FormItemProps> = ({ children, label, className = '' }) => {
-  const baseClasses = `vscode-form-item`;
+  const baseClasses = `vs-form-item`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
     <div className={combinedClasses}>
-      {label && <label className="vscode-form-label">{label}</label>}
-      <div className="vscode-form-control">{children}</div>
+      {label && <label className="vs-form-label">{label}</label>}
+      <div className="vs-form-control">{children}</div>
     </div>
   );
 };
 
 const FormActions: React.FC<FormActionsProps> = ({ children, className = '' }) => {
-  const baseClasses = `vscode-form-actions`;
+  const baseClasses = `vs-form-actions`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (

@@ -14,7 +14,7 @@ const Text: React.FC<TextProps> = ({
   className = '',
   style
 }) => {
-  const baseClasses = `vscode-text vscode-text--${variant}`;
+  const baseClasses = `vs-text vs-text--${variant}`;
   const combinedClasses = `${baseClasses} ${className}`.trim();
 
   return (
