@@ -1,0 +1,30 @@
+/* Reusable badge styles */
+.vscode-badge {
+  display: inline-block;
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-foreground);
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-align: center;
+}
+
+.vscode-badge--success {
+  background-color: #007acc;
+  color: #ffffff;
+}
+
+.vscode-badge--warning {
+  background-color: #d69e2e;
+  color: #ffffff;
+}
+
+.vscode-badge--error {
+  background-color: #e53e3e;
+  color: #ffffff;
+}
+
+.vscode-badge--info {
+  background-color: #3182ce;
+  color: #ffffff;
+}

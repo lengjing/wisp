@@ -1,0 +1,31 @@
+/* Reusable form styles */
+.vscode-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vscode-form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vscode-form-label {
+  font-size: 12px;
+  color: var(--vscode-foreground);
+  font-weight: 600;
+}
+
+.vscode-form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vscode-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

@@ -1,0 +1,16 @@
+/* Reusable card styles */
+.vscode-card {
+  background-color: var(--vscode-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 3px;
+  padding: 16px;
+}
+
+.vscode-card--default {
+  background-color: var(--vscode-background);
+}
+
+.vscode-card--elevated {
+  background-color: var(--vscode-panel-background);
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow);
+}

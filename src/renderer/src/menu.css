@@ -1,0 +1,48 @@
+/* Menu styling to match VS Code */
+:root {
+  --menu-background: #1e1e1e;
+  --menu-foreground: #cccccc;
+  --menu-selected-background: #04395e;
+  --menu-selected-foreground: #ffffff;
+  --menu-separator-color: #3c3c3c;
+  --menu-border-color: #3c3c3c;
+}
+
+/* Style for native menus on Windows/Linux */
+.menubar {
+  background-color: var(--menu-background) !important;
+  color: var(--menu-foreground) !important;
+  border-bottom: 1px solid var(--menu-border-color) !important;
+}
+
+/* Style for menu items */
+.menu-item {
+  background-color: var(--menu-background) !important;
+  color: var(--menu-foreground) !important;
+}
+
+.menu-item:hover {
+  background-color: #2a2d2e !important;
+}
+
+.menu-item.selected {
+  background-color: var(--menu-selected-background) !important;
+  color: var(--menu-selected-foreground) !important;
+}
+
+/* Style for menu separators */
+.menu-separator {
+  background-color: var(--menu-separator-color) !important;
+}
+
+/* Custom classes for app region */
+.title-bar-drag-region {
+  -webkit-app-region: drag;
+  height: 30px;
+  width: 100%;
+  background-color: #1e1e1e;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1; /* Behind other content */
+}

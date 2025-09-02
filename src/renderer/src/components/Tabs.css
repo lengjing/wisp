@@ -1,0 +1,43 @@
+/* Reusable tabs styles */
+.vscode-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.vscode-tabs-header {
+  display: flex;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.vscode-tab {
+  background: transparent;
+  border: none;
+  color: var(--vscode-foreground);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+}
+
+.vscode-tab:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.vscode-tab.active {
+  border-bottom-color: var(--vscode-inputOption-activeBorder);
+  font-weight: 600;
+}
+
+.vscode-tabs-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.vscode-tab-panel {
+  display: none;
+  padding: 16px 0;
+}
+
+.vscode-tab-panel.active {
+  display: block;
+}

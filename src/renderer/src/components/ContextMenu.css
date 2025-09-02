@@ -1,0 +1,32 @@
+.context-menu {
+  background-color: var(--vscode-panel-background);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 4px 0;
+  min-width: 160px;
+  z-index: 1000;
+}
+
+.context-menu-item {
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--vscode-foreground);
+  white-space: nowrap;
+}
+
+.context-menu-item:hover:not(.disabled) {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.context-menu-item.disabled {
+  color: var(--vscode-input-placeholderForeground);
+  cursor: not-allowed;
+}
+
+.context-menu-divider {
+  height: 1px;
+  background-color: var(--vscode-panel-border);
+  margin: 4px 0;
+}

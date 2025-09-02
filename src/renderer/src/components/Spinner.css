@@ -1,0 +1,28 @@
+/* Reusable spinner styles */
+.vscode-spinner {
+  border: 2px solid transparent;
+  border-top-color: var(--vscode-input-placeholderForeground);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.vscode-spinner--small {
+  width: 12px;
+  height: 12px;
+}
+
+.vscode-spinner--medium {
+  width: 14px;
+  height: 14px;
+}
+
+.vscode-spinner--large {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

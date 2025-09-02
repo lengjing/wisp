@@ -1,0 +1,39 @@
+/* Reusable input styles */
+.vscode-input {
+  background-color: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.vscode-input:focus {
+  border-color: var(--vscode-inputOption-activeBorder);
+}
+
+.vscode-input::placeholder {
+  color: var(--vscode-input-placeholderForeground);
+}
+
+.vscode-input--textarea {
+  background-color: transparent;
+  color: var(--vscode-foreground);
+  border: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  min-height: 35px;
+  outline: none;
+  box-sizing: border-box;
+  overflow-y: auto;
+  caret-color: var(--vscode-inputOption-activeBorder);
+}
+
+.vscode-input--textarea:focus {
+  outline: none;
+}

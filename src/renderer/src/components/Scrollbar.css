@@ -1,0 +1,32 @@
+/* Reusable scrollbar styles */
+.vscode-scrollbar {
+  /* VS Code style scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f3f transparent;
+}
+
+.vscode-scrollbar::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.vscode-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vscode-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f3f3f;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+.vscode-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #686868;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.vscode-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}

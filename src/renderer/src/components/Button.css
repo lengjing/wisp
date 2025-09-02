@@ -1,0 +1,73 @@
+/* Reusable button styles */
+.vscode-button {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 3px;
+  transition: all 0.1s ease;
+  background: transparent;
+  color: var(--vscode-foreground);
+  outline: none;
+}
+
+.vscode-button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.vscode-button:focus {
+  outline: 1px solid var(--vscode-inputOption-activeBorder);
+  outline-offset: 1px;
+  background-color: var(--vscode-button-background);
+}
+
+.vscode-button:focus-visible {
+  outline: 1px solid var(--vscode-inputOption-activeBorder);
+  outline-offset: 1px;
+}
+
+.vscode-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.vscode-button--primary {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.vscode-button--primary:hover {
+  background-color: var(--vscode-button-hoverBackground);
+  color: var(--vscode-button-foreground);
+}
+
+.vscode-button--secondary {
+  background-color: transparent;
+  color: var(--vscode-foreground);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.vscode-button--icon {
+  background: transparent;
+  color: var(--vscode-foreground);
+  opacity: 0.7;
+  width: 24px;
+  height: 24px;
+}
+
+.vscode-button--icon:hover {
+  opacity: 1;
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.vscode-button--icon:focus {
+  opacity: 1;
+  outline: 1px solid var(--vscode-inputOption-activeBorder);
+  outline-offset: 1px;
+  background-color: var(--vscode-button-background);
+}

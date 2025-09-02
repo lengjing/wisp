@@ -1,0 +1,59 @@
+/* VS Code theme variables in a centralized location */
+:root {
+  --vscode-background: #1e1e1e;
+  --vscode-foreground: #cccccc;
+  --vscode-editor-background: #1e1e1e;
+  --vscode-editor-foreground: #d4d4d4;
+  --vscode-button-background: #0e639c;
+  --vscode-button-foreground: #ffffff;
+  --vscode-button-hoverBackground: #1177bb;
+  --vscode-input-background: #3c3c3c;
+  --vscode-input-foreground: #cccccc;
+  --vscode-input-placeholderForeground: #8c8c8c;
+  --vscode-inputOption-activeBorder: #0078d4;
+  --vscode-dropdown-background: #3c3c3c;
+  --vscode-dropdown-foreground: #cccccc;
+  --vscode-panel-background: #252526;
+  --vscode-panel-border: #3c3c3c;
+  --vscode-widget-shadow: rgba(0, 0, 0, 0.36);
+}
+
+/* Dark theme (default) */
+[data-theme="dark"] {
+  --background-color: var(--vscode-background);
+  --text-color: var(--vscode-foreground);
+  --border-color: var(--vscode-panel-border);
+  --header-background: var(--vscode-panel-background);
+  --user-message-background: var(--vscode-panel-background);
+  --user-message-color: var(--vscode-foreground);
+  --assistant-message-background: var(--vscode-background);
+  --assistant-message-color: var(--vscode-foreground);
+  --input-background: var(--vscode-panel-background);
+  --input-field-background: var(--vscode-input-background);
+  --focus-border-color: var(--vscode-inputOption-activeBorder);
+  --button-background: var(--vscode-button-background);
+  --button-text-color: var(--vscode-button-foreground);
+  --button-hover-background: var(--vscode-button-hoverBackground);
+  --agent-tag-background: var(--vscode-input-background);
+  --agent-tag-color: var(--vscode-foreground);
+}
+
+/* Light theme variables */
+[data-theme="light"] {
+  --background-color: #ffffff;
+  --text-color: #000000;
+  --border-color: #e0e0e0;
+  --header-background: #f3f3f3;
+  --user-message-background: #f3f3f3;
+  --user-message-color: #000000;
+  --assistant-message-background: #ffffff;
+  --assistant-message-color: #000000;
+  --input-background: #f3f3f3;
+  --input-field-background: #ffffff;
+  --focus-border-color: #007acc;
+  --button-background: #007acc;
+  --button-text-color: #ffffff;
+  --button-hover-background: #0062a3;
+  --agent-tag-background: #e0e0e0;
+  --agent-tag-color: #000000;
+}
