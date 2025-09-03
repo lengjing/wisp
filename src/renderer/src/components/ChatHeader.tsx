@@ -56,13 +56,13 @@ const ChatHeader: React.FC = () => {
   };
 
   return (
-    <div className="vs-chat__header">
-      <h2>CHAT</h2>
-      <div className="vs-chat__actions">
+    <div className="vs-chat-header">
+      <h2 className="vs-chat-header-title">CHAT</h2>
+      <div className="vs-chat-header-actions">
         <Tooltip content="Search">
           <Button
             variant="icon"
-            className={`vs-chat__action-button ${activeButton === 'search' ? 'active' : ''}`}
+            className={`vs-chat-header-action-button ${activeButton === 'search' ? 'active' : ''}`}
             aria-label="Search"
             ref={searchButtonRef}
             onKeyDown={(e) => handleKeyDown(e, 0)}
@@ -75,7 +75,7 @@ const ChatHeader: React.FC = () => {
         <Tooltip content="Files">
           <Button
             variant="icon"
-            className={`vs-chat__action-button ${activeButton === 'files' ? 'active' : ''}`}
+            className={`vs-chat-header-action-button ${activeButton === 'files' ? 'active' : ''}`}
             aria-label="Files"
             ref={fileButtonRef}
             onKeyDown={(e) => handleKeyDown(e, 1)}
@@ -88,7 +88,7 @@ const ChatHeader: React.FC = () => {
         <Tooltip content="Split View">
           <Button
             variant="icon"
-            className={`vs-chat__action-button ${activeButton === 'split' ? 'active' : ''}`}
+            className={`vs-chat-header-action-button ${activeButton === 'split' ? 'active' : ''}`}
             aria-label="Split view"
             ref={splitViewButtonRef}
             onKeyDown={(e) => handleKeyDown(e, 2)}
@@ -101,7 +101,7 @@ const ChatHeader: React.FC = () => {
         <Tooltip content="History">
           <Button
             variant="icon"
-            className={`vs-chat__action-button ${activeButton === 'history' ? 'active' : ''}`}
+            className={`vs-chat-header-action-button ${activeButton === 'history' ? 'active' : ''}`}
             aria-label="History"
             ref={historyButtonRef}
             onKeyDown={(e) => handleKeyDown(e, 3)}
@@ -114,7 +114,7 @@ const ChatHeader: React.FC = () => {
         <Tooltip content="Settings">
           <Button
             variant="icon"
-            className={`vs-chat__action-button ${activeButton === 'settings' ? 'active' : ''}`}
+            className={`vs-chat-header-action-button ${activeButton === 'settings' ? 'active' : ''}`}
             aria-label="Settings"
             ref={settingsButtonRef}
             onKeyDown={(e) => handleKeyDown(e, 4)}
@@ -127,7 +127,7 @@ const ChatHeader: React.FC = () => {
         <Tooltip content="Notifications">
           <Button
             variant="icon"
-            className={`vs-chat__action-button ${activeButton === 'notifications' ? 'active' : ''}`}
+            className={`vs-chat-header-action-button ${activeButton === 'notifications' ? 'active' : ''}`}
             aria-label="Notifications"
             ref={notificationsButtonRef}
             onKeyDown={(e) => handleKeyDown(e, 5)}

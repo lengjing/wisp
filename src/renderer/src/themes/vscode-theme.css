@@ -1,41 +1,41 @@
 /* VS Code theme variables in a centralized location */
 :root {
-  --vscode-background: #1e1e1e;
-  --vscode-foreground: #cccccc;
-  --vscode-editor-background: #1e1e1e;
-  --vscode-editor-foreground: #d4d4d4;
-  --vscode-button-background: #0e639c;
-  --vscode-button-foreground: #ffffff;
-  --vscode-button-hoverBackground: #1177bb;
-  --vscode-input-background: #3c3c3c;
-  --vscode-input-foreground: #cccccc;
-  --vscode-input-placeholderForeground: #8c8c8c;
-  --vscode-inputOption-activeBorder: #0078d4;
-  --vscode-dropdown-background: #3c3c3c;
-  --vscode-dropdown-foreground: #cccccc;
-  --vscode-panel-background: #252526;
-  --vscode-panel-border: #3c3c3c;
-  --vscode-widget-shadow: rgba(0, 0, 0, 0.36);
+  --vs-background: #1e1e1e;
+  --vs-foreground: #cccccc;
+  --vs-editor-background: #1e1e1e;
+  --vs-editor-foreground: #d4d4d4;
+  --vs-button-background: #0e639c;
+  --vs-button-foreground: #ffffff;
+  --vs-button-hoverBackground: #1177bb;
+  --vs-input-background: #3c3c3c;
+  --vs-input-foreground: #cccccc;
+  --vs-input-placeholderForeground: #8c8c8c;
+  --vs-inputOption-activeBorder: #0078d4;
+  --vs-dropdown-background: #3c3c3c;
+  --vs-dropdown-foreground: #cccccc;
+  --vs-panel-background: #252526;
+  --vs-panel-border: #3c3c3c;
+  --vs-widget-shadow: rgba(0, 0, 0, 0.36);
 }
 
 /* Dark theme (default) */
 [data-theme="dark"] {
-  --background-color: var(--vscode-background);
-  --text-color: var(--vscode-foreground);
-  --border-color: var(--vscode-panel-border);
-  --header-background: var(--vscode-panel-background);
-  --user-message-background: var(--vscode-panel-background);
-  --user-message-color: var(--vscode-foreground);
-  --assistant-message-background: var(--vscode-background);
-  --assistant-message-color: var(--vscode-foreground);
-  --input-background: var(--vscode-panel-background);
-  --input-field-background: var(--vscode-input-background);
-  --focus-border-color: var(--vscode-inputOption-activeBorder);
-  --button-background: var(--vscode-button-background);
-  --button-text-color: var(--vscode-button-foreground);
-  --button-hover-background: var(--vscode-button-hoverBackground);
-  --agent-tag-background: var(--vscode-input-background);
-  --agent-tag-color: var(--vscode-foreground);
+  --background-color: var(--vs-background);
+  --text-color: var(--vs-foreground);
+  --border-color: var(--vs-panel-border);
+  --header-background: var(--vs-panel-background);
+  --user-message-background: var(--vs-panel-background);
+  --user-message-color: var(--vs-foreground);
+  --assistant-message-background: var(--vs-background);
+  --assistant-message-color: var(--vs-foreground);
+  --input-background: var(--vs-panel-background);
+  --input-field-background: var(--vs-input-background);
+  --focus-border-color: var(--vs-inputOption-activeBorder);
+  --button-background: var(--vs-button-background);
+  --button-text-color: var(--vs-button-foreground);
+  --button-hover-background: var(--vs-button-hoverBackground);
+  --agent-tag-background: var(--vs-input-background);
+  --agent-tag-color: var(--vs-foreground);
 }
 
 /* Light theme variables */

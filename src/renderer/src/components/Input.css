@@ -20,7 +20,7 @@
   color: var(--vs-input-placeholderForeground);
 }
 
-.vs-input--textarea {
+.vs-input-textarea {
   background-color: transparent;
   color: var(--vs-foreground);
   border: none;
@@ -34,12 +34,9 @@
   box-sizing: border-box;
   overflow-y: auto;
   caret-color: var(--vs-inputOption-activeBorder);
-}
-
-.vs-input--textarea:focus {
-  outline: none;
-}
-
-.vs-input--textarea {
   composes: vs-scrollbar;
+}
+
+.vs-input-textarea:focus {
+  outline: none;
 }

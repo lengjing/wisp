@@ -18,28 +18,28 @@
   pointer-events: none;
 }
 
-.vs-tooltip--top .vs-tooltip-content {
+.vs-tooltip-top .vs-tooltip-content {
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%);
   margin-bottom: 4px;
 }
 
-.vs-tooltip--bottom .vs-tooltip-content {
+.vs-tooltip-bottom .vs-tooltip-content {
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
   margin-top: 4px;
 }
 
-.vs-tooltip--left .vs-tooltip-content {
+.vs-tooltip-left .vs-tooltip-content {
   top: 50%;
   right: 100%;
   transform: translateY(-50%);
   margin-right: 4px;
 }
 
-.vs-tooltip--right .vs-tooltip-content {
+.vs-tooltip-right .vs-tooltip-content {
   top: 50%;
   left: 100%;
   transform: translateY(-50%);

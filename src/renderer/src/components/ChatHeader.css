@@ -1,36 +1,36 @@
-.vs-chat__header {
+.vs-chat-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 16px;
-  background-color: var(--vscode-background);
-  border-bottom: 1px solid var(--vscode-panel-border);
+  background-color: var(--vs-background);
+  border-bottom: 1px solid var(--vs-panel-border);
   font-size: 13px;
   font-weight: 400;
   height: 35px;
   user-select: none; /* Prevent text selection */
 }
 
-.vs-chat__header h2 {
+.vs-chat-header-title {
   margin: 0;
   font-size: 11px;
   font-weight: normal;
   text-transform: uppercase;
-  color: var(--vscode-inputOption-activeBorder); /* VS Code blue color for the CHAT title */
+  color: var(--vs-inputOption-activeBorder); /* VS Code blue color for the CHAT title */
   letter-spacing: 0.5px;
-  border-bottom: 1px solid var(--vscode-inputOption-activeBorder);
+  border-bottom: 1px solid var(--vs-inputOption-activeBorder);
   padding-bottom: 2px;
 }
 
-.vs-chat__actions {
+.vs-chat-header-actions {
   display: flex;
   gap: 8px;
 }
 
-.vs-chat__action-button {
+.vs-chat-header-action-button {
   background: transparent;
   border: none;
-  color: var(--vscode-foreground);
+  color: var(--vs-foreground);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -43,29 +43,29 @@
   transition: all 0.1s ease;
 }
 
-.vs-chat__action-button:hover {
+.vs-chat-header-action-button:hover {
   opacity: 1;
-  background-color: var(--vscode-button-hoverBackground);
+  background-color: var(--vs-button-hoverBackground);
 }
 
-.vs-chat__action-button:focus {
+.vs-chat-header-action-button:focus {
   opacity: 1;
-  outline: 1px solid var(--vscode-inputOption-activeBorder); /* Blue focus border */
+  outline: 1px solid var(--vs-inputOption-activeBorder); /* Blue focus border */
   outline-offset: 1px;
-  background-color: var(--vscode-button-background); /* Slightly different background on focus */
+  background-color: var(--vs-button-background); /* Slightly different background on focus */
 }
 
-.vs-chat__action-button:focus-visible {
-  outline: 1px solid var(--vscode-inputOption-activeBorder);
+.vs-chat-header-action-button:focus-visible {
+  outline: 1px solid var(--vs-inputOption-activeBorder);
   outline-offset: 1px;
 }
 
-.vs-chat__action-button.active {
+.vs-chat-header-action-button.active {
   opacity: 1;
-  background-color: var(--vscode-button-background);
+  background-color: var(--vs-button-background);
   transform: scale(0.95); /* Slight scale down for click feedback */
 }
 
-.vs-chat__action-button:active {
+.vs-chat-header-action-button:active {
   transform: scale(0.92); /* Further scale down when actively pressed */
 }

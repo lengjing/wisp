@@ -21,35 +21,41 @@ body, html {
   overflow: hidden;
 }
 
-.mcp-panel {
+.vs-mcp-panel {
   width: 300px;
   transition: all 0.3s ease;
   overflow: auto;
 }
 
-.mcp-panel.hidden {
+.vs-mcp-panel--hidden {
   width: 0;
   min-width: 0;
   overflow: hidden;
 }
 
-.mcp-panel {
+.vs-mcp-panel {
   composes: vs-scrollbar;
 }
 
 /* Add style for app-region to make certain areas draggable */
-.drag-region {
+.vs-drag-region {
   -webkit-app-region: drag;
 }
 
-.no-drag {
+.vs-no-drag {
   -webkit-app-region: no-drag;
 }
 
 /* Title bar drag region - specifically for macOS */
-.title-bar-drag-region {
+.vs-title-bar-drag-region {
   -webkit-app-region: drag;
   height: 30px;
   width: 100%;
   background-color: #1e1e1e;
+}
+
+/* Chat container should take remaining space */
+.vs-chat {
+  flex: 1;
+  height: 100%;
 }

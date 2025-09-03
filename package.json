@@ -1,5 +1,5 @@
 {
-  "name": "electron-app",
+  "name": "wisp-electron",
   "version": "1.0.0",
   "description": "An Electron application with React and TypeScript",
   "main": "./out/main/index.js",
@@ -25,8 +25,13 @@
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.0",
     "@electron-toolkit/utils": "^3.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "@types/uuid": "^10.0.0",
+    "@wisp/shared": "file:src/shared",
+    "better-sqlite3": "^12.2.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@electron-toolkit/eslint-config": "^1.0.2",
@@ -41,9 +46,10 @@
     "@storybook/react": "^8.2.9",
     "@storybook/react-vite": "^8.2.9",
     "@storybook/test": "^8.2.9",
+    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^18.19.9",
-    "@types/react": "^18.3.24",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.2.1",
     "electron": "^28.2.0",
     "electron-builder": "^24.9.1",

@@ -36,12 +36,12 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
 
   // Function to render empty state when no messages
   const renderEmptyState = () => (
-    <div className="vs-chat__empty-container">
-      <div className="vs-chat__empty-icon">
+    <div className="vs-chat-messages-empty-container">
+      <div className="vs-chat-messages-empty-icon">
         <EmptyStateIcon />
       </div>
-      <Text variant="heading" className="vs-chat__empty-title">Ask about your code.</Text>
-      <Text variant="caption" className="vs-chat__empty-subtitle">AI responses may be inaccurate.</Text>
+      <Text variant="heading" className="vs-chat-messages-empty-title">Ask about your code.</Text>
+      <Text variant="caption" className="vs-chat-messages-empty-subtitle">AI responses may be inaccurate.</Text>
     </div>
   );
 
@@ -89,13 +89,13 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
   };
 
   const renderMessages = () => (
-    <div className="vs-chat__messages-content">
+    <div className="vs-chat-messages-content">
       {messages.map((message, index) => {
         if (message.role === 'user') {
           return (
             <Card
               key={message.id}
-              className="vs-chat__message vs-chat__message--user"
+              className="vs-chat-messages-message vs-chat-messages-message-user"
               ref={(el) => {
                 if (el) {
                   messageRefs.current[index] = el;
@@ -104,16 +104,16 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
               tabIndex={0}
               onContextMenu={(e) => handleContextMenu(e, message.id)}
             >
-              <div className="vs-chat__message-header">
-                <Text variant="caption" className="vs-chat__message-sender">You</Text>
-                <Text variant="caption" className="vs-chat__message-time">{formatTime(message.timestamp)}</Text>
+              <div className="vs-chat-messages-message-header">
+                <Text variant="caption" className="vs-chat-messages-message-sender">You</Text>
+                <Text variant="caption" className="vs-chat-messages-message-time">{formatTime(message.timestamp)}</Text>
               </div>
-              <div className="vs-chat__message-content">{message.content}</div>
-              <Badge className="vs-chat__message-tag">{message.agent ? message.agent.charAt(0).toUpperCase() + message.agent.slice(1) : 'User'}</Badge>
-              <div className="vs-chat__message-actions">
+              <div className="vs-chat-messages-message-content">{message.content}</div>
+              <Badge className="vs-chat-messages-message-tag">{message.agent ? message.agent.charAt(0).toUpperCase() + message.agent.slice(1) : 'User'}</Badge>
+              <div className="vs-chat-messages-message-actions">
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="Copy"
                   onClick={() => console.log(`Copy message ${message.id}`)}
                 >
@@ -121,7 +121,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
                 </Button>
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="Regenerate"
                   onClick={() => console.log(`Regenerate message ${message.id}`)}
                 >
@@ -129,7 +129,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
                 </Button>
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="Delete"
                   onClick={() => console.log(`Delete message ${message.id}`)}
                 >
@@ -137,7 +137,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
                 </Button>
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="More options"
                   onClick={() => console.log(`More options for message ${message.id}`)}
                 >
@@ -150,7 +150,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
           return (
             <Card
               key={message.id}
-              className="vs-chat__working-indicator"
+              className="vs-chat-messages-working-indicator"
               ref={(el) => {
                 if (el) {
                   messageRefs.current[index] = el;
@@ -158,11 +158,11 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
               }}
               tabIndex={0}
             >
-              <div className="vs-chat__working-content">
-                <Spinner size="small" className="vs-chat__working-spinner" />
-                <div className="vs-chat__working-text">
-                  <Text variant="caption" className="vs-chat__working-status">Thinking...</Text>
-                  <Text variant="caption" className="vs-chat__working-time">{formatTime(message.timestamp)}</Text>
+              <div className="vs-chat-messages-working-content">
+                <Spinner size="small" className="vs-chat-messages-working-spinner" />
+                <div className="vs-chat-messages-working-text">
+                  <Text variant="caption" className="vs-chat-messages-working-status">Thinking...</Text>
+                  <Text variant="caption" className="vs-chat-messages-working-time">{formatTime(message.timestamp)}</Text>
                 </div>
               </div>
             </Card>
@@ -171,7 +171,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
           return (
             <Card
               key={message.id}
-              className="vs-chat__message vs-chat__message--assistant vs-chat__message--optimizing"
+              className="vs-chat-messages-message vs-chat-messages-message-assistant vs-chat-messages-message-optimizing"
               ref={(el) => {
                 if (el) {
                   messageRefs.current[index] = el;
@@ -179,7 +179,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
               }}
               tabIndex={0}
             >
-              <div className="vs-chat__message-status">
+              <div className="vs-chat-messages-message-status">
                 <OptimizeToolIcon />
                 <Text variant="caption">Optimizing tool selection...</Text>
               </div>
@@ -189,7 +189,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
           return (
             <Card
               key={message.id}
-              className="vs-chat__message vs-chat__message--assistant"
+              className="vs-chat-messages-message vs-chat-messages-message-assistant"
               ref={(el) => {
                 if (el) {
                   messageRefs.current[index] = el;
@@ -198,15 +198,15 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
               tabIndex={0}
               onContextMenu={(e) => handleContextMenu(e, message.id)}
             >
-              <div className="vs-chat__message-header">
-                <Text variant="caption" className="vs-chat__message-sender">Copilot</Text>
-                <Text variant="caption" className="vs-chat__message-time">{formatTime(message.timestamp)}</Text>
+              <div className="vs-chat-messages-message-header">
+                <Text variant="caption" className="vs-chat-messages-message-sender">Copilot</Text>
+                <Text variant="caption" className="vs-chat-messages-message-time">{formatTime(message.timestamp)}</Text>
               </div>
-              <div className="vs-chat__message-content">{message.content}</div>
-              <div className="vs-chat__message-actions">
+              <div className="vs-chat-messages-message-content">{message.content}</div>
+              <div className="vs-chat-messages-message-actions">
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="Copy"
                   onClick={() => console.log(`Copy message ${message.id}`)}
                 >
@@ -214,7 +214,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
                 </Button>
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="Regenerate"
                   onClick={() => console.log(`Regenerate message ${message.id}`)}
                 >
@@ -222,7 +222,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
                 </Button>
                 <Button
                   variant="icon"
-                  className="vs-chat__message-action"
+                  className="vs-chat-messages-message-action"
                   aria-label="More options"
                   onClick={() => console.log(`More options for message ${message.id}`)}
                 >
@@ -248,7 +248,7 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
   );
 
   return (
-    <div className="vs-chat__messages">
+    <div className="vs-chat-messages">
       {messages.length === 0 ? renderEmptyState() : renderMessages()}
     </div>
   );

@@ -3,12 +3,12 @@
   background-color: var(--vs-panel-border);
 }
 
-.vs-divider--horizontal {
+.vs-divider-horizontal {
   height: 1px;
   width: 100%;
 }
 
-.vs-divider--vertical {
+.vs-divider-vertical {
   width: 1px;
   height: 100%;
 }

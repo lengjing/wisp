@@ -1,191 +1,191 @@
 @import "./Scrollbar.css";
 
-.vs-chat__messages {
+.vs-chat-messages {
   flex: 1;
   overflow-y: auto;
   padding: 0;
   display: flex;
   flex-direction: column;
-  height: calc(100% - 135px); /* Adjusted to account for both header and input box */
+  height: calc(100% - 135px);
   position: relative;
 }
 
-.vs-chat__messages-content {
+.vs-chat-messages-content {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-.vs-chat__messages {
+.vs-chat-messages {
   composes: vs-scrollbar;
 }
 
 /* Empty state styling */
-.vs-chat__empty-container {
+.vs-chat-messages-empty-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--vscode-input-placeholderForeground);
+  color: var(--vs-input-placeholderForeground);
   text-align: center;
   padding: 0 20px;
 }
 
-.vs-chat__empty-icon {
+.vs-chat-messages-empty-icon {
   margin-bottom: 16px;
   opacity: 0.7;
   width: 48px;
   height: 48px;
 }
 
-.vs-chat__empty-title {
+.vs-chat-messages-empty-title {
   font-size: 20px;
   font-weight: 400;
   margin: 0 0 8px 0;
-  color: var(--vscode-foreground);
+  color: var(--vs-foreground);
 }
 
-.vs-chat__empty-subtitle {
+.vs-chat-messages-empty-subtitle {
   font-size: 13px;
   margin: 0;
-  color: var(--vscode-input-placeholderForeground);
+  color: var(--vs-input-placeholderForeground);
 }
 
 /* Message styling */
-.vs-chat__message {
+.vs-chat-messages-message {
   padding: 16px;
   margin: 0;
   max-width: 100%;
   position: relative;
   outline: none;
   transition: background-color 0.1s ease;
-  align-self: flex-start; /* AI messages align to the left by default */
+  align-self: flex-start;
   width: fit-content;
   max-width: 80%;
 }
 
-.vs-chat__message:focus {
-  outline: 1px solid var(--vscode-inputOption-activeBorder);
+.vs-chat-messages-message:focus {
+  outline: 1px solid var(--vs-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.vs-chat__message:focus-visible {
-  outline: 1px solid var(--vscode-inputOption-activeBorder);
+.vs-chat-messages-message:focus-visible {
+  outline: 1px solid var(--vs-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.vs-chat__message:hover {
+.vs-chat-messages-message:hover {
   background-color: rgba(42, 45, 46, 0.3);
 }
 
-.vs-chat__message--user {
-  align-self: flex-end; /* User messages align to the right */
-  padding-left: 60px; /* Space for the user tag */
-  background-color: var(--vscode-panel-background);
+.vs-chat-messages-message-user {
+  align-self: flex-end;
+  padding-left: 60px;
+  background-color: var(--vs-panel-background);
   width: fit-content;
   max-width: 80%;
 }
 
-.vs-chat__message--user:hover {
-  background-color: var(--vscode-button-hoverBackground);
+.vs-chat-messages-message-user:hover {
+  background-color: var(--vs-button-hoverBackground);
 }
 
-.vs-chat__message--assistant {
+.vs-chat-messages-message-assistant {
   background-color: transparent;
-  align-self: flex-start; /* AI messages align to the left */
+  align-self: flex-start;
 }
 
-.vs-chat__message--optimizing {
+.vs-chat-messages-message-optimizing {
   padding: 16px;
-  align-self: flex-start; /* Optimizing messages align to the left */
+  align-self: flex-start;
 }
 
-.vs-chat__message-header {
+.vs-chat-messages-message-header {
   display: flex;
   align-items: center;
   margin-bottom: 8px;
   font-size: 12px;
 }
 
-.vs-chat__message-sender {
+.vs-chat-messages-message-sender {
   font-weight: 600;
-  color: var(--vscode-foreground);
+  color: var(--vs-foreground);
   margin-right: 8px;
 }
 
-.vs-chat__message-time {
-  color: var(--vscode-input-placeholderForeground);
+.vs-chat-messages-message-time {
+  color: var(--vs-input-placeholderForeground);
 }
 
-.vs-chat__message-tag {
+.vs-chat-messages-message-tag {
   position: absolute;
   top: 16px;
-  left: 16px; /* Position tag on the left for user messages */
+  left: 16px;
   display: inline-block;
-  background-color: var(--vscode-input-background);
-  color: var(--vscode-foreground);
+  background-color: var(--vs-input-background);
+  color: var(--vs-foreground);
   font-size: 12px;
   padding: 2px 6px;
   border-radius: 2px;
   text-align: center;
 }
 
-.vs-chat__message--user .vs-chat__message-tag {
-  left: 16px; /* Keep tag on the left for user messages */
+.vs-chat-messages-message-user .vs-chat-messages-message-tag {
+  left: 16px;
 }
 
-.vs-chat__message--assistant .vs-chat__message-tag {
-  right: 16px; /* Keep tag on the right for AI messages */
+.vs-chat-messages-message-assistant .vs-chat-messages-message-tag {
+  right: 16px;
   left: auto;
 }
 
-.user-divider {
+.vs-chat-messages-divider {
   height: 1px;
-  background-color: var(--vscode-panel-border);
+  background-color: var(--vs-panel-border);
   margin: 0;
   opacity: 0.4;
 }
 
-.vs-chat__working-indicator {
+.vs-chat-messages-working-indicator {
   display: flex;
   align-items: center;
   padding: 16px;
-  color: var(--vscode-input-placeholderForeground);
+  color: var(--vs-input-placeholderForeground);
   font-size: 13px;
   outline: none;
-  background-color: var(--vscode-background);
-  align-self: flex-start; /* Working indicator aligns to the left */
+  background-color: var(--vs-background);
+  align-self: flex-start;
 }
 
-.vs-chat__working-indicator:focus {
-  outline: 1px solid var(--vscode-inputOption-activeBorder);
+.vs-chat-messages-working-indicator:focus {
+  outline: 1px solid var(--vs-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.vs-chat__working-indicator:focus-visible {
-  outline: 1px solid var(--vscode-inputOption-activeBorder);
+.vs-chat-messages-working-indicator:focus-visible {
+  outline: 1px solid var(--vs-inputOption-activeBorder);
   outline-offset: -1px;
 }
 
-.vs-chat__working-content {
+.vs-chat-messages-working-content {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.vs-chat__working-text {
+.vs-chat-messages-working-text {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.vs-chat__working-status {
-  color: var(--vscode-foreground);
+.vs-chat-messages-working-status {
+  color: var(--vs-foreground);
 }
 
-.vs-chat__working-time {
-  color: var(--vscode-input-placeholderForeground);
+.vs-chat-messages-working-time {
+  color: var(--vs-input-placeholderForeground);
   font-size: 12px;
 }
 
@@ -195,103 +195,7 @@
   }
 }
 
-.vs-chat__message-actions {
+.vs-chat-messages-message-actions {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.vs-chat__message:hover .vs-chat__message-actions {
-  opacity: 1;
-}
-
-.vs-chat__message-action {
-  background: transparent;
-  border: none;
-  color: #8c8c8c;
-  cursor: pointer;
-  padding: 0;
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.7;
-  border-radius: 3px;
-  transition: all 0.1s ease;
-}
-
-.vs-chat__message-action:hover {
-  opacity: 1;
-  background-color: #2a2d2e;
-}
-
-.vs-chat__message-action:focus {
-  opacity: 1;
-  outline: 1px solid #0078d4;
-  outline-offset: 1px;
-  background-color: #094771;
-}
-
-.vs-chat__message-action:focus-visible {
-  outline: 1px solid #0078d4;
-  outline-offset: 1px;
-}
-
-.vs-chat__message-status {
-  color: #89d185; /* Success green */
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.vs-chat__message-status.working {
-  color: #8c8c8c;
-}
-
-.vs-chat__message-content {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #cccccc;
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 0;
-}
-
-/* Context Menu */
-.context-menu {
-  position: absolute;
-  background-color: #252526;
-  border: 1px solid #3c3c3c;
-  border-radius: 3px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  padding: 4px 0;
-  min-width: 160px;
-  z-index: 1000;
-}
-
-.context-menu-item {
-  padding: 4px 10px;
-  font-size: 13px;
-  cursor: pointer;
-  color: #cccccc;
-}
-
-.context-menu-item:hover:not(.disabled) {
-  background-color: #2a2d2e;
-}
-
-.context-menu-item.disabled {
-  color: #8c8c8c;
-  cursor: not-allowed;
-}
-
-.context-menu-divider {
-  height: 1px;
-  background-color: #3c3c3c;
-  margin: 4px 0;
 }

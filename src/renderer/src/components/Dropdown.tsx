@@ -15,6 +15,7 @@ interface DropdownProps {
   placeholder?: string;
   showConfigureOption?: boolean;
   onConfigureClick?: () => void;
+  className?: string;
 }
 
 const Dropdown: React.FC<DropdownProps> = ({
@@ -23,7 +24,8 @@ const Dropdown: React.FC<DropdownProps> = ({
   onSelect,
   placeholder = 'Select an option',
   showConfigureOption = false,
-  onConfigureClick
+  onConfigureClick,
+  className = ''
 }) => {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -126,7 +128,7 @@ const Dropdown: React.FC<DropdownProps> = ({
 
   return (
     <div
-      className="vs-dropdown"
+      className={`vs-dropdown ${className}`}
       onClick={() => setShowDropdown(!showDropdown)}
       ref={dropdownRef}
       tabIndex={0}

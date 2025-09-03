@@ -101,7 +101,7 @@ code {
   padding: 6px;
 }
 
-.action a {
+.action__link {
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
@@ -118,7 +118,7 @@ code {
   background-color: var(--ev-button-alt-bg);
 }
 
-.action a:hover {
+.action__link:hover {
   border-color: var(--ev-button-alt-hover-border);
   color: var(--ev-button-alt-hover-text);
   background-color: var(--ev-button-alt-hover-bg);
@@ -138,7 +138,7 @@ code {
   backdrop-filter: blur(24px);
 }
 
-.versions li {
+.versions__item {
   display: block;
   float: left;
   border-right: 1px solid var(--ev-c-gray-1);
@@ -146,9 +146,10 @@ code {
   font-size: 14px;
   line-height: 14px;
   opacity: 0.8;
-  &:last-child {
-    border: none;
-  }
+}
+
+.versions__item:last-child {
+  border: none;
 }
 
 @media (max-width: 720px) {

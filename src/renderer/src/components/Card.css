@@ -7,6 +7,6 @@
   margin-bottom: 8px;
 }
 
-.vs-card--elevated {
+.vs-card-elevated {
   box-shadow: 0 2px 8px var(--vs-widget-shadow);
 }

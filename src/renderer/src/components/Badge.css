@@ -11,22 +11,22 @@
   vertical-align: baseline;
 }
 
-.vs-badge--success {
+.vs-badge-success {
   background-color: #094771;
   color: #89d185;
 }
 
-.vs-badge--warning {
+.vs-badge-warning {
   background-color: #89d185;
   color: #000000;
 }
 
-.vs-badge--error {
+.vs-badge-error {
   background-color: #5a1d1d;
   color: #f48771;
 }
 
-.vs-badge--info {
+.vs-badge-info {
   background-color: var(--vs-input-background);
   color: var(--vs-foreground);
 }

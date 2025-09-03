@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Dropdown from './Dropdown';
-import ModelDropdown from './ModelDropdown';
 import { DropdownOption } from './Dropdown.types';
 import {
   PageIcon,
@@ -40,6 +39,15 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
     { value: 'agent', label: 'Agent', shortcut: 'Ctrl+Shift+I' },
     { value: 'ask', label: 'Ask' },
     { value: 'edit', label: 'Edit' }
+  ];
+
+  // Define model options
+  const modelOptions: DropdownOption[] = [
+    { value: 'gpt-4.1', label: 'GPT-4.1' },
+    { value: 'gpt-4', label: 'GPT-4' },
+    { value: 'gpt-3.5-turbo', label: 'GPT-3.5 Turbo' },
+    { value: 'claude-3', label: 'Claude 3' },
+    { value: 'gemini-pro', label: 'Gemini Pro' }
   ];
 
   const handleSend = () => {
@@ -255,7 +263,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
         <Button
           variant="secondary"
           ref={addContextButtonRef}
-          className="vs-chat__add-context-button"
+          className="vs-chat-input-add-context-button"
           onClick={() => alert('Add context clicked')}
           aria-label="Add context"
           onKeyDown={(e) => handleActionKeyDown(e, 0)}
@@ -268,7 +276,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
         <Input
           ref={textareaRef}
           variant="textarea"
-          className="vs-chat-textarea"
+          className="vs-chat-input-textarea"
           value={inputValue}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
@@ -286,7 +294,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           />
         )}
       </div>
-      <div className="vs-chat-footer">
+      <div className="vs-chat-input-footer">
         <Dropdown
           options={agentOptions}
           selectedValue={selectedAgent}
@@ -296,16 +304,18 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           onConfigureClick={() => alert('Configure modes clicked')}
         />
 
-        <ModelDropdown
-          selectedModel={selectedModel}
-          onModelChange={setSelectedModel}
+        <Dropdown
+          options={modelOptions}
+          selectedValue={selectedModel}
+          onSelect={setSelectedModel}
+          placeholder="Select Model"
         />
 
-        <div className="vs-chat-actions">
+        <div className="vs-chat-input-actions">
           <Button
             variant="icon"
             ref={closeButtonRef}
-            className="vs-chat-action"
+            className="vs-chat-input-action"
             aria-label="Close"
             onKeyDown={(e) => handleActionKeyDown(e, 1)}
           >
@@ -314,7 +324,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           <Button
             variant="icon"
             ref={commandPaletteButtonRef}
-            className="vs-chat-action"
+            className="vs-chat-input-action"
             aria-label="Command palette"
             onKeyDown={(e) => handleActionKeyDown(e, 2)}
           >
@@ -323,7 +333,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           <Button
             variant="icon"
             ref={aiTerminalButtonRef}
-            className="vs-chat-action"
+            className="vs-chat-input-action"
             aria-label="AI terminal"
             onKeyDown={(e) => handleActionKeyDown(e, 3)}
           >
@@ -332,7 +342,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           <Button
             variant="icon"
             ref={microphoneButtonRef}
-            className="vs-chat-action"
+            className="vs-chat-input-action"
             aria-label="Microphone"
             onKeyDown={(e) => handleActionKeyDown(e, 4)}
           >
@@ -341,7 +351,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSend, isWorking, selectedAgent,
           <Button
             variant="icon"
             ref={sendButtonRef}
-            className="vs-chat-action"
+            className="vs-chat-input-action"
             onClick={handleSend}
             disabled={inputValue.trim() === '' || isWorking}
             aria-label={isWorking ? "Working..." : "Send message"}

@@ -4,40 +4,40 @@
   flex-direction: column;
 }
 
-.vs-tabs-header {
+.vs-tabs__header {
   display: flex;
-  border-bottom: 1px solid var(--vscode-panel-border);
+  border-bottom: 1px solid var(--vs-panel-border);
 }
 
-.vs-tab {
+.vs-tabs__tab {
   background: transparent;
   border: none;
-  color: var(--vscode-foreground);
+  color: var(--vs-foreground);
   padding: 8px 16px;
   cursor: pointer;
   font-size: 13px;
   border-bottom: 2px solid transparent;
 }
 
-.vs-tab:hover {
-  background-color: var(--vscode-button-hoverBackground);
+.vs-tabs__tab:hover {
+  background-color: var(--vs-button-hoverBackground);
 }
 
-.vs-tab.active {
-  border-bottom-color: var(--vscode-inputOption-activeBorder);
+.vs-tabs__tab--active {
+  border-bottom-color: var(--vs-inputOption-activeBorder);
   font-weight: 600;
 }
 
-.vs-tabs-content {
+.vs-tabs__content {
   flex: 1;
   overflow: hidden;
 }
 
-.vs-tab-panel {
+.vs-tabs__panel {
   display: none;
   padding: 16px 0;
 }
 
-.vs-tab-panel.active {
+.vs-tabs__panel--active {
   display: block;
 }

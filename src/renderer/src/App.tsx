@@ -8,11 +8,11 @@ import './App.css';
 import './themes/vscode-theme.css';
 
 const AppContent: React.FC = () => {
-  const { showMcpPanel } = useAppContext();
+  const { showMcpPanel, activePage } = useAppContext();
 
   return (
     <Container className="App" variant="flex" direction="row" role="application">
-      <Chat style={{ width: '100%', height: '100%' }} />
+      {activePage === 'chat' && <Chat style={{ width: '100%', height: '100%' }} />}
       {showMcpPanel && <McpPanel />}
     </Container>
   );

@@ -2,6 +2,10 @@ import { app, shell, BrowserWindow, ipcMain, Menu } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import McpManager from './mcp/McpManager';
+import { setupIpcHandlers } from './ipc/handlers';
+
+let mcpManager: McpManager;
 
 function createWindow(): void {
   // Create the browser window.
@@ -187,6 +191,13 @@ app.whenReady().then(() => {
     // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
+
+  // Initialize MCP Manager with default config path
+  // mcpManager = new McpManager();
+
+  // setupIpcHandlers(ipcMain, mcpManager);
+
+  createWindow();
 })
 
 // Quit when all windows are closed, except on macOS. There, it's common

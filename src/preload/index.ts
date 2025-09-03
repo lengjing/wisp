@@ -25,6 +25,28 @@ const api = {
       if (validChannels.includes(channel)) {
         ipcRenderer.once(channel, (_event, ...args) => callback(...args));
       }
+    },
+    invoke: (channel: string, ...args: any[]) => {
+      const validChannels = [
+        'mcp:list-servers',
+        'mcp:add-server',
+        'mcp:remove-server',
+        'mcp:toggle-server',
+        'mcp:list-tools',
+        'mcp:list-resources',
+        'mcp:list-prompts',
+        'mcp:execute-tool',
+        'session:get-all',
+        'session:get-with-messages',
+        'session:create',
+        'session:update',
+        'session:delete',
+        'session:add-messages'
+      ];
+      if (validChannels.includes(channel)) {
+        return ipcRenderer.invoke(channel, ...args);
+      }
+      return Promise.reject(new Error(`Invalid channel: ${channel}`));
     }
   }
 }

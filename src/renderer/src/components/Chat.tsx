@@ -6,6 +6,8 @@ import ChatMessages from './ChatMessages';
 import Container from '../components/Container';
 import './Chat.css';
 import '../themes/vscode-theme.css';
+import { ChatMessage } from '@shared/types/message';
+import { ChatSession, ChatSessionWithMessages } from '../services/SessionService';
 
 interface Message {
   id: string;
@@ -21,7 +23,15 @@ interface ChatProps {
 }
 
 const Chat: React.FC<ChatProps> = ({ style }) => {
-  const { chatAgentService, terminalService } = useAppContext();
+  const {
+    chatAgentService,
+    terminalService,
+    sessionService,
+    sessions,
+    setSessions,
+    currentSessionId,
+    setCurrentSessionId
+  } = useAppContext();
   const [messages, setMessages] = useState<Message[]>([]);
   const [selectedAgent, setSelectedAgent] = useState<string>('agent');
   const [agents, setAgents] = useState<any[]>([]);
@@ -32,6 +42,36 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
   useEffect(() => {
     setAgents(chatAgentService.getAgents());
   }, [chatAgentService]);
+
+  // Load messages when currentSessionId changes
+  useEffect(() => {
+    const loadSessionMessages = async () => {
+      if (currentSessionId) {
+        try {
+          if (window.api?.ipcRenderer?.invoke) {
+            const sessionWithMessages = await window.api.ipcRenderer.invoke('session:get-with-messages', currentSessionId) as ChatSessionWithMessages | null;
+            if (sessionWithMessages) {
+              // Convert ChatMessage to Message
+              const convertedMessages = sessionWithMessages.messages.map(msg => ({
+                id: msg.id,
+                content: msg.content,
+                role: msg.role,
+                timestamp: new Date(msg.timestamp), // Convert string to Date
+                agent: 'agent' // Default agent, could be stored in session
+              }));
+              setMessages(convertedMessages);
+            }
+          }
+        } catch (error) {
+          console.error('Failed to load session messages:', error);
+        }
+      } else {
+        setMessages([]);
+      }
+    };
+
+    loadSessionMessages();
+  }, [currentSessionId]);
 
   // Handle keyboard shortcuts for agent selection
   useEffect(() => {
@@ -51,14 +91,81 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
 
   // Handle menu events
   useEffect(() => {
-    const handleNewChat = () => {
+    const handleNewChat = async () => {
+      // Save current session if it has messages
+      if (messages.length > 0 && currentSessionId) {
+        try {
+          // Convert Message to ChatMessage
+          const chatMessages: ChatMessage[] = messages.map(msg => ({
+            id: msg.id,
+            content: msg.content,
+            role: msg.role,
+            timestamp: msg.timestamp.toISOString(), // Convert Date to string
+            tools: [],
+            resources: []
+          }));
+
+          // Add messages to existing session
+          await sessionService.addMessagesToSession(currentSessionId, chatMessages);
+
+          // Update sessions list
+          const updatedSessions = await sessionService.getAllSessions();
+          setSessions(updatedSessions);
+        } catch (error) {
+          console.error('Failed to save session:', error);
+        }
+      }
+
+      // Start a new chat
       setMessages([]);
+      setCurrentSessionId(null);
     };
 
-    const handleSaveChat = () => {
+    const handleSaveChat = async () => {
       // Logic to save chat
-      console.log('Saving chat...');
-      alert('Chat saved');
+      if (messages.length > 0) {
+        try {
+          if (currentSessionId) {
+            // Add messages to existing session
+            const chatMessages: ChatMessage[] = messages.map(msg => ({
+              id: msg.id,
+              content: msg.content,
+              role: msg.role,
+              timestamp: msg.timestamp.toISOString(), // Convert Date to string
+              tools: [],
+              resources: []
+            }));
+
+            await sessionService.addMessagesToSession(currentSessionId, chatMessages);
+
+            // Update sessions list
+            const updatedSessions = await sessionService.getAllSessions();
+            setSessions(updatedSessions);
+          } else {
+            // Convert Message to ChatMessage
+            const chatMessages: ChatMessage[] = messages.map(msg => ({
+              id: msg.id,
+              content: msg.content,
+              role: msg.role,
+              timestamp: msg.timestamp.toISOString(), // Convert Date to string
+              tools: [],
+              resources: []
+            }));
+
+            // Create a new session
+            const newSession = await sessionService.createSession(chatMessages);
+
+            // Update sessions list
+            const updatedSessions = await sessionService.getAllSessions();
+            setSessions(updatedSessions);
+            setCurrentSessionId(newSession.id);
+          }
+          console.log('Chat saved');
+          alert('Chat saved');
+        } catch (error) {
+          console.error('Failed to save session:', error);
+        }
+      }
     };
 
     const handleOpenSettings = () => {
@@ -69,6 +176,7 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
 
     const handleClearChat = () => {
       setMessages([]);
+      setCurrentSessionId(null);
     };
 
     const handleSwitchMode = (mode: string) => {
@@ -76,25 +184,22 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
     };
 
     // Add event listeners for menu events
-    if (window.api) {
-      window.api.ipcRenderer.on('new-chat', handleNewChat);
-      window.api.ipcRenderer.on('save-chat', handleSaveChat);
-      window.api.ipcRenderer.on('open-settings', handleOpenSettings);
-      window.api.ipcRenderer.on('clear-chat', handleClearChat);
-      window.api.ipcRenderer.on('switch-mode', handleSwitchMode);
-    }
+    const removeNewChatListener = window.api?.ipcRenderer?.on('new-chat', handleNewChat);
+    const removeSaveChatListener = window.api?.ipcRenderer?.on('save-chat', handleSaveChat);
+    const removeOpenSettingsListener = window.api?.ipcRenderer?.on('open-settings', handleOpenSettings);
+    const removeClearChatListener = window.api?.ipcRenderer?.on('clear-chat', handleClearChat);
+    const removeSwitchModeListener = window.api?.ipcRenderer?.on('switch-mode', handleSwitchMode);
 
     // Cleanup
     return () => {
-      if (window.api) {
-        window.api.ipcRenderer.on('new-chat', handleNewChat)();
-        window.api.ipcRenderer.on('save-chat', handleSaveChat)();
-        window.api.ipcRenderer.on('open-settings', handleOpenSettings)();
-        window.api.ipcRenderer.on('clear-chat', handleClearChat)();
-        window.api.ipcRenderer.on('switch-mode', handleSwitchMode)();
-      }
+      // Call the cleanup functions returned by the on() method
+      if (removeNewChatListener) removeNewChatListener();
+      if (removeSaveChatListener) removeSaveChatListener();
+      if (removeOpenSettingsListener) removeOpenSettingsListener();
+      if (removeClearChatListener) removeClearChatListener();
+      if (removeSwitchModeListener) removeSwitchModeListener();
     };
-  }, []);
+  }, [messages, currentSessionId, sessionService, setSessions, setCurrentSessionId]);
 
   const handleSend = async (message: string) => {
     setIsWorking(true);
@@ -108,7 +213,8 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
       agent: selectedAgent
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
 
     // Handle special commands
     if (message.startsWith('/')) {
@@ -127,7 +233,8 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
       status: 'working'
     };
 
-    setMessages(prev => [...prev, workingMessage]);
+    const workingMessages = [...newMessages, workingMessage];
+    setMessages(workingMessages);
 
     // Get AI response based on selected agent
     try {
@@ -141,11 +248,8 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
         status: 'optimizing'
       };
 
-      setMessages(prev => {
-        // Remove the working message
-        const filtered = prev.filter(m => m.id !== workingMessage.id);
-        return [...filtered, optimizingMessage];
-      });
+      const optimizingMessages = [...newMessages, optimizingMessage];
+      setMessages(optimizingMessages);
 
       // Wait for "optimization" to complete
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -162,11 +266,49 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
         status: 'done'
       };
 
-      setMessages(prev => {
-        // Remove the optimizing message
-        const filtered = prev.filter(m => m.id !== optimizingMessage.id);
-        return [...filtered, aiMessage];
-      });
+      const finalMessages = [...newMessages, aiMessage];
+      setMessages(finalMessages);
+
+      // Auto-save the chat after each message
+      try {
+        if (currentSessionId) {
+          // Add messages to existing session
+          const chatMessages: ChatMessage[] = finalMessages.map(msg => ({
+            id: msg.id,
+            content: msg.content,
+            role: msg.role,
+            timestamp: msg.timestamp.toISOString(), // Convert Date to string
+            tools: [],
+            resources: []
+          }));
+
+          await sessionService.addMessagesToSession(currentSessionId, chatMessages);
+
+          // Update sessions list
+          const updatedSessions = await sessionService.getAllSessions();
+          setSessions(updatedSessions);
+        } else {
+          // Convert Message to ChatMessage
+          const chatMessages: ChatMessage[] = finalMessages.map(msg => ({
+            id: msg.id,
+            content: msg.content,
+            role: msg.role,
+            timestamp: msg.timestamp.toISOString(), // Convert Date to string
+            tools: [],
+            resources: []
+          }));
+
+          // Create a new session
+          const newSession = await sessionService.createSession(chatMessages);
+
+          // Update sessions list
+          const updatedSessions = await sessionService.getAllSessions();
+          setSessions(updatedSessions);
+          setCurrentSessionId(newSession.id);
+        }
+      } catch (error) {
+        console.error('Failed to save session:', error);
+      }
     } catch (error) {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
@@ -176,11 +318,8 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
         agent: selectedAgent
       };
 
-      setMessages(prev => {
-        // Remove the working or optimizing message
-        const filtered = prev.filter(m => m.id !== workingMessage.id);
-        return [...filtered, errorMessage];
-      });
+      const errorMessages = [...newMessages, errorMessage];
+      setMessages(errorMessages);
     } finally {
       setIsWorking(false);
     }
@@ -230,7 +369,49 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
         timestamp: new Date(),
         agent: 'terminal'
       };
-      setMessages(prev => [...prev, aiMessage]);
+      const updatedMessages = [...messages, aiMessage];
+      setMessages(updatedMessages);
+
+      // Auto-save the chat after each command
+      try {
+        if (currentSessionId) {
+          // Add messages to existing session
+          const chatMessages: ChatMessage[] = updatedMessages.map(msg => ({
+            id: msg.id,
+            content: msg.content,
+            role: msg.role,
+            timestamp: msg.timestamp.toISOString(), // Convert Date to string
+            tools: [],
+            resources: []
+          }));
+
+          await sessionService.addMessagesToSession(currentSessionId, chatMessages);
+
+          // Update sessions list
+          const updatedSessions = await sessionService.getAllSessions();
+          setSessions(updatedSessions);
+        } else {
+          // Convert Message to ChatMessage
+          const chatMessages: ChatMessage[] = updatedMessages.map(msg => ({
+            id: msg.id,
+            content: msg.content,
+            role: msg.role,
+            timestamp: msg.timestamp.toISOString(), // Convert Date to string
+            tools: [],
+            resources: []
+          }));
+
+          // Create a new session
+          const newSession = await sessionService.createSession(chatMessages);
+
+          // Update sessions list
+          const updatedSessions = await sessionService.getAllSessions();
+          setSessions(updatedSessions);
+          setCurrentSessionId(newSession.id);
+        }
+      } catch (error) {
+        console.error('Failed to save session:', error);
+      }
     } catch (error) {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),

@@ -28,22 +28,22 @@
   justify-content: center;
 }
 
-.vs-alert--info {
+.vs-alert-info {
   border-color: var(--vs-panel-border);
   background-color: var(--vs-background);
 }
 
-.vs-alert--success {
+.vs-alert-success {
   border-color: #094771;
   background-color: #094771;
 }
 
-.vs-alert--warning {
+.vs-alert-warning {
   border-color: #89d185;
   background-color: #89d185;
 }
 
-.vs-alert--error {
+.vs-alert-error {
   border-color: #5a1d1d;
   background-color: #5a1d1d;
 }
