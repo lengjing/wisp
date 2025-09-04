@@ -1,20 +1,19 @@
-import React, { useRef, useState } from 'react';
-import ContextMenu from './ContextMenu';
+import React from 'react';
 import {
-  ArrowRightIcon,
-  RefreshRotateIcon,
-  CloseXCircleIcon,
-  MoreDotIcon,
-  OptimizeToolIcon,
-  EmptyStateIcon
-} from './icons/Icons';
-import Button from './Button';
-import Text from './Text';
-import Card from './Card';
-import Divider from './Divider';
-import Badge from './Badge';
-import Spinner from './Spinner';
-import './ChatMessages.css';
+  Copy20Regular,
+  ArrowClockwise20Regular,
+  MoreHorizontal20Regular,
+  SpinnerIos20Regular
+} from '@fluentui/react-icons';
+import {
+  Card,
+  CardHeader,
+  CardBody,
+  Text,
+  Button,
+  makeStyles,
+  shorthands
+} from '@fluentui/react-components';
 
 interface Message {
   id: string;
@@ -29,59 +28,72 @@ interface ChatMessagesProps {
   messages: Message[];
 }
 
+const useStyles = makeStyles({
+  container: {
+    flex: 1,
+    overflowY: 'auto',
+    ...shorthands.padding('12px'),
+    display: 'flex',
+    flexDirection: 'column',
+    ...shorthands.gap('12px'),
+  },
+  emptyContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+  },
+  emptyIcon: {
+    fontSize: '48px',
+    color: '#888888',
+    marginBottom: '16px',
+  },
+  messageCard: {
+    maxWidth: '80%',
+    ...shorthands.borderRadius('8px'),
+  },
+  userMessage: {
+    alignSelf: 'flex-end',
+    backgroundColor: '#252526',
+  },
+  assistantMessage: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#1e1e1e',
+  },
+  workingMessage: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#1e1e1e',
+    display: 'flex',
+    alignItems: 'center',
+    ...shorthands.gap('8px'),
+  },
+  messageHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    ...shorthands.marginBottom('8px'),
+  },
+  messageActions: {
+    display: 'flex',
+    ...shorthands.gap('4px'),
+  },
+  actionButton: {
+    minWidth: 'auto',
+    ...shorthands.padding('4px'),
+  },
+});
+
 const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const messageRefs = useRef<HTMLDivElement[]>([]);
-  const [contextMenu, setContextMenu] = useState<{x: number, y: number, messageId: string} | null>(null);
+  const styles = useStyles();
 
   // Function to render empty state when no messages
   const renderEmptyState = () => (
-    <div className="vs-chat-messages-empty-container">
-      <div className="vs-chat-messages-empty-icon">
-        <EmptyStateIcon />
-      </div>
-      <Text variant="heading" className="vs-chat-messages-empty-title">Ask about your code.</Text>
-      <Text variant="caption" className="vs-chat-messages-empty-subtitle">AI responses may be inaccurate.</Text>
+    <div className={styles.emptyContainer}>
+      <div className={styles.emptyIcon}>💬</div>
+      <Text size={400} weight="semibold">Ask about your code.</Text>
+      <Text size={200} color="#888888">AI responses may be inaccurate.</Text>
     </div>
   );
-
-  // Handle right-click context menu
-  const handleContextMenu = (e: React.MouseEvent, messageId: string) => {
-    e.preventDefault();
-    setContextMenu({
-      x: e.clientX,
-      y: e.clientY,
-      messageId
-    });
-  };
-
-  // Close context menu
-  const closeContextMenu = () => {
-    setContextMenu(null);
-  };
-
-  // Context menu options
-  const getMessageContextMenuOptions = (messageId: string) => [
-    {
-      label: 'Copy',
-      action: () => console.log(`Copy message ${messageId}`)
-    },
-    {
-      label: 'Regenerate',
-      action: () => console.log(`Regenerate message ${messageId}`)
-    },
-    {
-      label: 'Insert at Cursor',
-      action: () => console.log(`Insert message ${messageId} at cursor`)
-    },
-    {
-      separator: true
-    },
-    {
-      label: 'Delete',
-      action: () => console.log(`Delete message ${messageId}`)
-    }
-  ];
 
   // Format timestamp
   const formatTime = (date: Date) => {
@@ -89,169 +101,107 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
   };
 
   const renderMessages = () => (
-    <div className="vs-chat-messages-content">
-      {messages.map((message, index) => {
+    <div className={styles.container}>
+      {messages.map((message) => {
         if (message.role === 'user') {
           return (
             <Card
               key={message.id}
-              className="vs-chat-messages-message vs-chat-messages-message-user"
-              ref={(el) => {
-                if (el) {
-                  messageRefs.current[index] = el;
-                }
-              }}
-              tabIndex={0}
-              onContextMenu={(e) => handleContextMenu(e, message.id)}
+              className={`${styles.messageCard} ${styles.userMessage}`}
             >
-              <div className="vs-chat-messages-message-header">
-                <Text variant="caption" className="vs-chat-messages-message-sender">You</Text>
-                <Text variant="caption" className="vs-chat-messages-message-time">{formatTime(message.timestamp)}</Text>
-              </div>
-              <div className="vs-chat-messages-message-content">{message.content}</div>
-              <Badge className="vs-chat-messages-message-tag">{message.agent ? message.agent.charAt(0).toUpperCase() + message.agent.slice(1) : 'User'}</Badge>
-              <div className="vs-chat-messages-message-actions">
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="Copy"
-                  onClick={() => console.log(`Copy message ${message.id}`)}
-                >
-                  <ArrowRightIcon />
-                </Button>
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="Regenerate"
-                  onClick={() => console.log(`Regenerate message ${message.id}`)}
-                >
-                  <RefreshRotateIcon />
-                </Button>
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="Delete"
-                  onClick={() => console.log(`Delete message ${message.id}`)}
-                >
-                  <CloseXCircleIcon />
-                </Button>
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="More options"
-                  onClick={() => console.log(`More options for message ${message.id}`)}
-                >
-                  <MoreDotIcon />
-                </Button>
-              </div>
+              <CardHeader
+                header={<Text weight="semibold">You</Text>}
+                description={<Text size={200}>{formatTime(message.timestamp)}</Text>}
+                action={
+                  <div className={styles.messageActions}>
+                    <Button
+                      appearance="subtle"
+                      icon={<Copy20Regular />}
+                      className={styles.actionButton}
+                      aria-label="Copy"
+                    />
+                    <Button
+                      appearance="subtle"
+                      icon={<ArrowClockwise20Regular />}
+                      className={styles.actionButton}
+                      aria-label="Regenerate"
+                    />
+                    <Button
+                      appearance="subtle"
+                      icon={<MoreHorizontal20Regular />}
+                      className={styles.actionButton}
+                      aria-label="More options"
+                    />
+                  </div>
+                }
+              />
+              <CardBody>
+                <Text>{message.content}</Text>
+              </CardBody>
             </Card>
           );
         } else if (message.status === 'working') {
           return (
             <Card
               key={message.id}
-              className="vs-chat-messages-working-indicator"
-              ref={(el) => {
-                if (el) {
-                  messageRefs.current[index] = el;
-                }
-              }}
-              tabIndex={0}
+              className={`${styles.messageCard} ${styles.workingMessage}`}
             >
-              <div className="vs-chat-messages-working-content">
-                <Spinner size="small" className="vs-chat-messages-working-spinner" />
-                <div className="vs-chat-messages-working-text">
-                  <Text variant="caption" className="vs-chat-messages-working-status">Thinking...</Text>
-                  <Text variant="caption" className="vs-chat-messages-working-time">{formatTime(message.timestamp)}</Text>
-                </div>
-              </div>
+              <SpinnerIos20Regular />
+              <Text>Thinking...</Text>
             </Card>
           );
         } else if (message.status === 'optimizing') {
           return (
             <Card
               key={message.id}
-              className="vs-chat-messages-message vs-chat-messages-message-assistant vs-chat-messages-message-optimizing"
-              ref={(el) => {
-                if (el) {
-                  messageRefs.current[index] = el;
-                }
-              }}
-              tabIndex={0}
+              className={`${styles.messageCard} ${styles.assistantMessage}`}
             >
-              <div className="vs-chat-messages-message-status">
-                <OptimizeToolIcon />
-                <Text variant="caption">Optimizing tool selection...</Text>
-              </div>
+              <Text>Optimizing tool selection...</Text>
             </Card>
           );
         } else {
           return (
             <Card
               key={message.id}
-              className="vs-chat-messages-message vs-chat-messages-message-assistant"
-              ref={(el) => {
-                if (el) {
-                  messageRefs.current[index] = el;
-                }
-              }}
-              tabIndex={0}
-              onContextMenu={(e) => handleContextMenu(e, message.id)}
+              className={`${styles.messageCard} ${styles.assistantMessage}`}
             >
-              <div className="vs-chat-messages-message-header">
-                <Text variant="caption" className="vs-chat-messages-message-sender">Copilot</Text>
-                <Text variant="caption" className="vs-chat-messages-message-time">{formatTime(message.timestamp)}</Text>
-              </div>
-              <div className="vs-chat-messages-message-content">{message.content}</div>
-              <div className="vs-chat-messages-message-actions">
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="Copy"
-                  onClick={() => console.log(`Copy message ${message.id}`)}
-                >
-                  <ArrowRightIcon />
-                </Button>
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="Regenerate"
-                  onClick={() => console.log(`Regenerate message ${message.id}`)}
-                >
-                  <RefreshRotateIcon />
-                </Button>
-                <Button
-                  variant="icon"
-                  className="vs-chat-messages-message-action"
-                  aria-label="More options"
-                  onClick={() => console.log(`More options for message ${message.id}`)}
-                >
-                  <MoreDotIcon />
-                </Button>
-              </div>
+              <CardHeader
+                header={<Text weight="semibold">Copilot</Text>}
+                description={<Text size={200}>{formatTime(message.timestamp)}</Text>}
+                action={
+                  <div className={styles.messageActions}>
+                    <Button
+                      appearance="subtle"
+                      icon={<Copy20Regular />}
+                      className={styles.actionButton}
+                      aria-label="Copy"
+                    />
+                    <Button
+                      appearance="subtle"
+                      icon={<ArrowClockwise20Regular />}
+                      className={styles.actionButton}
+                      aria-label="Regenerate"
+                    />
+                    <Button
+                      appearance="subtle"
+                      icon={<MoreHorizontal20Regular />}
+                      className={styles.actionButton}
+                      aria-label="More options"
+                    />
+                  </div>
+                }
+              />
+              <CardBody>
+                <Text>{message.content}</Text>
+              </CardBody>
             </Card>
           );
         }
       })}
-      <div ref={messagesEndRef} />
-
-      {/* Context Menu */}
-      {contextMenu && (
-        <ContextMenu
-          x={contextMenu.x}
-          y={contextMenu.y}
-          options={getMessageContextMenuOptions(contextMenu.messageId)}
-          onClose={closeContextMenu}
-        />
-      )}
     </div>
   );
 
-  return (
-    <div className="vs-chat-messages">
-      {messages.length === 0 ? renderEmptyState() : renderMessages()}
-    </div>
-  );
+  return messages.length === 0 ? renderEmptyState() : renderMessages();
 };
 
 export default ChatMessages;

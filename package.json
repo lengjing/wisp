@@ -18,17 +18,15 @@
     "build:unpack": "npm run build && electron-builder --dir",
     "build:win": "npm run build && electron-builder --win",
     "build:mac": "npm run build && electron-builder --mac",
-    "build:linux": "npm run build && electron-builder --linux",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build:linux": "npm run build && electron-builder --linux"
   },
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.0",
     "@electron-toolkit/utils": "^3.0.0",
+    "@fluentui/react-components": "^9.69.0",
     "@modelcontextprotocol/sdk": "^1.17.5",
     "@types/uuid": "^10.0.0",
     "@wisp/shared": "file:src/shared",
-    "better-sqlite3": "^12.2.0",
     "react": "^19",
     "react-dom": "^19",
     "uuid": "^11.1.0"
@@ -38,15 +36,6 @@
     "@electron-toolkit/eslint-config-ts": "^1.0.1",
     "@electron-toolkit/tsconfig": "^1.0.1",
     "@rushstack/eslint-patch": "^1.7.1",
-    "@storybook/addon-essentials": "^8.2.9",
-    "@storybook/addon-interactions": "^8.2.9",
-    "@storybook/addon-links": "^8.2.9",
-    "@storybook/blocks": "^8.2.9",
-    "@storybook/builder-vite": "^8.2.9",
-    "@storybook/react": "^8.2.9",
-    "@storybook/react-vite": "^8.2.9",
-    "@storybook/test": "^8.2.9",
-    "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^18.19.9",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -56,7 +45,6 @@
     "electron-vite": "^2.0.0",
     "eslint": "^8.56.0",
     "prettier": "^3.2.4",
-    "storybook": "^8.2.9",
     "typescript": "^5.3.3",
     "vite": "^5.0.12",
     "vite-plugin-svgr": "^4.5.0"

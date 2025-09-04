@@ -20,6 +20,8 @@
         "src/shared/*"
       ]
     },
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "skipLibCheck": true
   }
 }

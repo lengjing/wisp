@@ -1,141 +1,94 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import {
-  SearchIcon,
-  FileCodeIcon,
-  SplitViewIcon,
-  HistoryClockIcon,
-  SettingsIcon,
-  BellIcon
-} from './icons/Icons';
-import Button from './Button';
-import Tooltip from './Tooltip';
-import './ChatHeader.css';
+  Search20Regular,
+  Document20Regular,
+  SplitHorizontal20Regular,
+  History20Regular,
+  Settings20Regular,
+  Alert20Regular
+} from '@fluentui/react-icons';
+import { Button, Tooltip, makeStyles, shorthands } from '@fluentui/react-components';
+
+const useStyles = makeStyles({
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    ...shorthands.padding('0', '12px'),
+    height: '40px',
+    backgroundColor: '#252526',
+    ...shorthands.borderBottom('1px', 'solid', '#3c3c3c'),
+  },
+  title: {
+    fontSize: '14px',
+    fontWeight: '600',
+    color: '#cccccc',
+    margin: '0',
+  },
+  actions: {
+    display: 'flex',
+    ...shorthands.gap('4px'),
+  },
+  actionButton: {
+    minWidth: 'auto',
+    ...shorthands.padding('6px'),
+  },
+});
 
 const ChatHeader: React.FC = () => {
-  const searchButtonRef = useRef<HTMLButtonElement>(null);
-  const fileButtonRef = useRef<HTMLButtonElement>(null);
-  const splitViewButtonRef = useRef<HTMLButtonElement>(null);
-  const historyButtonRef = useRef<HTMLButtonElement>(null);
-  const settingsButtonRef = useRef<HTMLButtonElement>(null);
-  const notificationsButtonRef = useRef<HTMLButtonElement>(null);
-
-  const [activeButton, setActiveButton] = useState<string | null>(null);
-
-  // Handle keyboard navigation between action buttons
-  const handleKeyDown = (e: React.KeyboardEvent, currentIndex: number) => {
-    const buttons = [
-      searchButtonRef,
-      fileButtonRef,
-      splitViewButtonRef,
-      historyButtonRef,
-      settingsButtonRef,
-      notificationsButtonRef
-    ];
-
-    let nextIndex = currentIndex;
-
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      nextIndex = (currentIndex + 1) % buttons.length;
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
-    }
-
-    buttons[nextIndex].current?.focus();
-  };
-
-  // Handle button click with visual feedback
-  const handleButtonClick = (buttonName: string) => {
-    setActiveButton(buttonName);
-    // Simulate action
-    console.log(`${buttonName} button clicked`);
-
-    // Reset active state after a short delay
-    setTimeout(() => setActiveButton(null), 150);
-  };
+  const styles = useStyles();
 
   return (
-    <div className="vs-chat-header">
-      <h2 className="vs-chat-header-title">CHAT</h2>
-      <div className="vs-chat-header-actions">
-        <Tooltip content="Search">
+    <div className={styles.header} role="banner">
+      <h2 className={styles.title}>CHAT</h2>
+      <div className={styles.actions}>
+        <Tooltip content="Search" relationship="label">
           <Button
-            variant="icon"
-            className={`vs-chat-header-action-button ${activeButton === 'search' ? 'active' : ''}`}
+            appearance="subtle"
+            icon={<Search20Regular />}
+            className={styles.actionButton}
             aria-label="Search"
-            ref={searchButtonRef}
-            onKeyDown={(e) => handleKeyDown(e, 0)}
-            onClick={() => handleButtonClick('search')}
-            tabIndex={0}
-          >
-            <SearchIcon />
-          </Button>
+          />
         </Tooltip>
-        <Tooltip content="Files">
+        <Tooltip content="Files" relationship="label">
           <Button
-            variant="icon"
-            className={`vs-chat-header-action-button ${activeButton === 'files' ? 'active' : ''}`}
+            appearance="subtle"
+            icon={<Document20Regular />}
+            className={styles.actionButton}
             aria-label="Files"
-            ref={fileButtonRef}
-            onKeyDown={(e) => handleKeyDown(e, 1)}
-            onClick={() => handleButtonClick('files')}
-            tabIndex={0}
-          >
-            <FileCodeIcon />
-          </Button>
+          />
         </Tooltip>
-        <Tooltip content="Split View">
+        <Tooltip content="Split View" relationship="label">
           <Button
-            variant="icon"
-            className={`vs-chat-header-action-button ${activeButton === 'split' ? 'active' : ''}`}
+            appearance="subtle"
+            icon={<SplitHorizontal20Regular />}
+            className={styles.actionButton}
             aria-label="Split view"
-            ref={splitViewButtonRef}
-            onKeyDown={(e) => handleKeyDown(e, 2)}
-            onClick={() => handleButtonClick('split')}
-            tabIndex={0}
-          >
-            <SplitViewIcon />
-          </Button>
+          />
         </Tooltip>
-        <Tooltip content="History">
+        <Tooltip content="History" relationship="label">
           <Button
-            variant="icon"
-            className={`vs-chat-header-action-button ${activeButton === 'history' ? 'active' : ''}`}
+            appearance="subtle"
+            icon={<History20Regular />}
+            className={styles.actionButton}
             aria-label="History"
-            ref={historyButtonRef}
-            onKeyDown={(e) => handleKeyDown(e, 3)}
-            onClick={() => handleButtonClick('history')}
-            tabIndex={0}
-          >
-            <HistoryClockIcon />
-          </Button>
+          />
         </Tooltip>
-        <Tooltip content="Settings">
+        <Tooltip content="Settings" relationship="label">
           <Button
-            variant="icon"
-            className={`vs-chat-header-action-button ${activeButton === 'settings' ? 'active' : ''}`}
+            appearance="subtle"
+            icon={<Settings20Regular />}
+            className={styles.actionButton}
             aria-label="Settings"
-            ref={settingsButtonRef}
-            onKeyDown={(e) => handleKeyDown(e, 4)}
-            onClick={() => handleButtonClick('settings')}
-            tabIndex={0}
-          >
-            <SettingsIcon />
-          </Button>
+          />
         </Tooltip>
-        <Tooltip content="Notifications">
+        <Tooltip content="Notifications" relationship="label">
           <Button
-            variant="icon"
-            className={`vs-chat-header-action-button ${activeButton === 'notifications' ? 'active' : ''}`}
+            appearance="subtle"
+            icon={<Alert20Regular />}
+            className={styles.actionButton}
             aria-label="Notifications"
-            ref={notificationsButtonRef}
-            onKeyDown={(e) => handleKeyDown(e, 5)}
-            onClick={() => handleButtonClick('notifications')}
-            tabIndex={0}
-          >
-            <BellIcon />
-          </Button>
+          />
         </Tooltip>
       </div>
     </div>

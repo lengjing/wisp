@@ -1,4 +1,3 @@
-@import "./components/Scrollbar.css";
 @import "./themes/vscode-theme.css";
 
 body, html {
@@ -31,10 +30,6 @@ body, html {
   width: 0;
   min-width: 0;
   overflow: hidden;
-}
-
-.vs-mcp-panel {
-  composes: vs-scrollbar;
 }
 
 /* Add style for app-region to make certain areas draggable */

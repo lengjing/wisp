@@ -1,20 +1,29 @@
 import React from 'react';
 import { AppProvider, useAppContext } from './contexts/AppContext';
-import { ThemeProvider } from './themes/ThemeContext';
+import { ThemeProvider, useTheme } from './themes/ThemeContext';
+// Import Fluent UI components
+import { FluentProvider } from '@fluentui/react-components';
+import { getFluentTheme } from './themes/fluentTheme';
 import Chat from './components/Chat';
-import McpPanel from './mcp/McpPanel';
-import Container from './components/Container';
+import McpPanelFluent from './mcp/McpPanelFluent';
 import './App.css';
-import './themes/vscode-theme.css';
 
 const AppContent: React.FC = () => {
   const { showMcpPanel, activePage } = useAppContext();
+  const { theme } = useTheme();
+
+  // Use custom VS Code theme based on current theme
+  const fluentTheme = getFluentTheme(theme);
 
   return (
-    <Container className="App" variant="flex" direction="row" role="application">
-      {activePage === 'chat' && <Chat style={{ width: '100%', height: '100%' }} />}
-      {showMcpPanel && <McpPanel />}
-    </Container>
+    <FluentProvider theme={fluentTheme}>
+      <div className="App" role="application" style={{ display: 'flex', width: '100%', height: '100%' }}>
+        {activePage === 'chat' && (
+          <Chat style={{ width: '100%', height: '100%' }} />
+        )}
+        {showMcpPanel && <McpPanelFluent />}
+      </div>
+    </FluentProvider>
   );
 };
 

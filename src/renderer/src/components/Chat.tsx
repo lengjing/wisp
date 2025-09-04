@@ -1,11 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAppContext } from '../contexts/AppContext';
 import ChatHeader from './ChatHeader';
 import ChatInput from './ChatInput';
 import ChatMessages from './ChatMessages';
-import Container from '../components/Container';
-import './Chat.css';
-import '../themes/vscode-theme.css';
+import {
+  makeStyles,
+  shorthands
+} from '@fluentui/react-components';
 import { ChatMessage } from '@shared/types/message';
 import { ChatSession, ChatSessionWithMessages } from '../services/SessionService';
 
@@ -22,7 +23,17 @@ interface ChatProps {
   style?: React.CSSProperties;
 }
 
+const useStyles = makeStyles({
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    width: '100%',
+  },
+});
+
 const Chat: React.FC<ChatProps> = ({ style }) => {
+  const styles = useStyles();
   const {
     chatAgentService,
     terminalService,
@@ -36,7 +47,6 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
   const [selectedAgent, setSelectedAgent] = useState<string>('agent');
   const [agents, setAgents] = useState<any[]>([]);
   const [isWorking, setIsWorking] = useState(false);
-  const chatContainerRef = useRef<HTMLDivElement>(null);
 
   // Load agents on component mount
   useEffect(() => {
@@ -425,14 +435,7 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
   };
 
   return (
-    <Container
-      className="vs-chat"
-      style={style}
-      ref={chatContainerRef}
-      role="main"
-      aria-label="Chat interface"
-      variant="flex"
-    >
+    <div className={styles.container} style={style} role="main" aria-label="Chat interface">
       <ChatHeader />
       <ChatMessages messages={messages} />
       <ChatInput
@@ -441,7 +444,7 @@ const Chat: React.FC<ChatProps> = ({ style }) => {
         selectedAgent={selectedAgent}
         onAgentChange={setSelectedAgent}
       />
-    </Container>
+    </div>
   );
 };
 
