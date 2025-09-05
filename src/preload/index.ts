@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
+import { UIMessage } from '@wisp/shared/types/message'
 
 // Custom APIs for renderer
 const api = {
@@ -41,7 +42,10 @@ const api = {
         'session:create',
         'session:update',
         'session:delete',
-        'session:add-messages'
+        'session:add-messages',
+        'save-message',
+        'get-messages',
+        'clear-messages'
       ];
       if (validChannels.includes(channel)) {
         return ipcRenderer.invoke(channel, ...args);

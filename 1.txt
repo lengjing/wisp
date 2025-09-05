@@ -1,0 +1,4 @@
+以下是具体需求
+1. 保持样式和功能完全和vscode-copilot-chat 一样，组件全部用 @fluentui/react-components 这是微软风格的一个组件库（https://react.fluentui.dev/）你可完全用它来实现
+2. chat 功能需要有 Ask Agent 模型选择 等功能和 vscode-copilot-chat 一样
+3. 聊天历史需要本地持久化

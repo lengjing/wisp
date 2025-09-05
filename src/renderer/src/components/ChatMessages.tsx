@@ -1,207 +1,79 @@
 import React from 'react';
 import {
-  Copy20Regular,
-  ArrowClockwise20Regular,
-  MoreHorizontal20Regular,
-  SpinnerIos20Regular
-} from '@fluentui/react-icons';
-import {
-  Card,
-  CardHeader,
-  CardBody,
-  Text,
-  Button,
-  makeStyles,
-  shorthands
+  Avatar,
+  Text
 } from '@fluentui/react-components';
-
-interface Message {
-  id: string;
-  content: string;
-  role: 'user' | 'assistant' | 'system';
-  timestamp: Date;
-  agent?: string;
-  status?: 'optimizing' | 'working' | 'done';
-}
+import {
+  Person24Regular,
+  Bot24Regular
+} from '@fluentui/react-icons';
+import { UIMessage } from '@shared/types';
+import './ChatMessages.css';
 
 interface ChatMessagesProps {
-  messages: Message[];
+  messages: UIMessage[];
+  selectedAgent: string;
 }
 
-const useStyles = makeStyles({
-  container: {
-    flex: 1,
-    overflowY: 'auto',
-    ...shorthands.padding('12px'),
-    display: 'flex',
-    flexDirection: 'column',
-    ...shorthands.gap('12px'),
-  },
-  emptyContainer: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  emptyIcon: {
-    fontSize: '48px',
-    color: '#888888',
-    marginBottom: '16px',
-  },
-  messageCard: {
-    maxWidth: '80%',
-    ...shorthands.borderRadius('8px'),
-  },
-  userMessage: {
-    alignSelf: 'flex-end',
-    backgroundColor: '#252526',
-  },
-  assistantMessage: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#1e1e1e',
-  },
-  workingMessage: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#1e1e1e',
-    display: 'flex',
-    alignItems: 'center',
-    ...shorthands.gap('8px'),
-  },
-  messageHeader: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    ...shorthands.marginBottom('8px'),
-  },
-  messageActions: {
-    display: 'flex',
-    ...shorthands.gap('4px'),
-  },
-  actionButton: {
-    minWidth: 'auto',
-    ...shorthands.padding('4px'),
-  },
-});
-
-const ChatMessages: React.FC<ChatMessagesProps> = ({ messages }) => {
-  const styles = useStyles();
-
-  // Function to render empty state when no messages
-  const renderEmptyState = () => (
-    <div className={styles.emptyContainer}>
-      <div className={styles.emptyIcon}>💬</div>
-      <Text size={400} weight="semibold">Ask about your code.</Text>
-      <Text size={200} color="#888888">AI responses may be inaccurate.</Text>
-    </div>
-  );
-
-  // Format timestamp
+const ChatMessages: React.FC<ChatMessagesProps> = ({ messages, selectedAgent }) => {
   const formatTime = (date: Date) => {
     return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
-  const renderMessages = () => (
-    <div className={styles.container}>
-      {messages.map((message) => {
-        if (message.role === 'user') {
-          return (
-            <Card
-              key={message.id}
-              className={`${styles.messageCard} ${styles.userMessage}`}
-            >
-              <CardHeader
-                header={<Text weight="semibold">You</Text>}
-                description={<Text size={200}>{formatTime(message.timestamp)}</Text>}
-                action={
-                  <div className={styles.messageActions}>
-                    <Button
-                      appearance="subtle"
-                      icon={<Copy20Regular />}
-                      className={styles.actionButton}
-                      aria-label="Copy"
-                    />
-                    <Button
-                      appearance="subtle"
-                      icon={<ArrowClockwise20Regular />}
-                      className={styles.actionButton}
-                      aria-label="Regenerate"
-                    />
-                    <Button
-                      appearance="subtle"
-                      icon={<MoreHorizontal20Regular />}
-                      className={styles.actionButton}
-                      aria-label="More options"
-                    />
-                  </div>
-                }
-              />
-              <CardBody>
-                <Text>{message.content}</Text>
-              </CardBody>
-            </Card>
-          );
-        } else if (message.status === 'working') {
-          return (
-            <Card
-              key={message.id}
-              className={`${styles.messageCard} ${styles.workingMessage}`}
-            >
-              <SpinnerIos20Regular />
-              <Text>Thinking...</Text>
-            </Card>
-          );
-        } else if (message.status === 'optimizing') {
-          return (
-            <Card
-              key={message.id}
-              className={`${styles.messageCard} ${styles.assistantMessage}`}
-            >
-              <Text>Optimizing tool selection...</Text>
-            </Card>
-          );
-        } else {
-          return (
-            <Card
-              key={message.id}
-              className={`${styles.messageCard} ${styles.assistantMessage}`}
-            >
-              <CardHeader
-                header={<Text weight="semibold">Copilot</Text>}
-                description={<Text size={200}>{formatTime(message.timestamp)}</Text>}
-                action={
-                  <div className={styles.messageActions}>
-                    <Button
-                      appearance="subtle"
-                      icon={<Copy20Regular />}
-                      className={styles.actionButton}
-                      aria-label="Copy"
-                    />
-                    <Button
-                      appearance="subtle"
-                      icon={<ArrowClockwise20Regular />}
-                      className={styles.actionButton}
-                      aria-label="Regenerate"
-                    />
-                    <Button
-                      appearance="subtle"
-                      icon={<MoreHorizontal20Regular />}
-                      className={styles.actionButton}
-                      aria-label="More options"
-                    />
-                  </div>
-                }
-              />
-              <CardBody>
-                <Text>{message.content}</Text>
-              </CardBody>
-            </Card>
-          );
-        }
-      })}
+  return (
+    <div className="chat-messages">
+      {messages.map((message) => (
+        <div
+          key={message.id}
+          className={`message-container ${message.role === 'user' ? 'user-message-container' : 'assistant-message-container'}`}
+        >
+          <div className="message-avatar">
+            {/* <Avatar
+              icon={message.role === 'user' ? <Person24Regular /> : <Bot24Regular />}
+              color={message.role === 'user' ? 'colorful' : 'brand'}
+              size={32}
+            /> */}
+          </div>
+          <div className="message-content">
+            <div className="message-header">
+              <Text weight="semibold">
+                {message.role === 'user' ? 'You' : 'GitHub Copilot'}
+              </Text>
+              <Text className="message-timestamp">
+                {formatTime(message.timestamp)}
+              </Text>
+            </div>
+            <div className={`message-text ${message.role === 'user' ? 'user-message' : 'assistant-message'}`}>
+              {message.content}
+            </div>
+            {message.agent && message.agent !== selectedAgent && (
+              <Text className="message-agent" size={200}>
+                {message.agent} mode
+              </Text>
+            )}
+          </div>
+        </div>
+      ))}
+
+      {messages.length === 0 && (
+        <div className="empty-state">
+          <Bot24Regular className="empty-state-icon" />
+          <Text size={400} className="empty-state-text">
+            Ask a question or try one of the examples below
+          </Text>
+          <div className="example-prompts">
+            <Text size={300}>Try asking:</Text>
+            <ul>
+              <li>"How do I center a div?"</li>
+              <li>"Explain the code in this file"</li>
+              <li>"Generate a React component for a button"</li>
+              <li>"Find and fix bugs in this function"</li>
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
-
-  return messages.length === 0 ? renderEmptyState() : renderMessages();
 };
 
 export default ChatMessages;

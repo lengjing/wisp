@@ -1,11 +1,7 @@
-import { app, shell, BrowserWindow, ipcMain, Menu } from 'electron'
+import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import McpManager from './mcp/McpManager';
-import { setupIpcHandlers } from './ipc/handlers';
-
-let mcpManager: McpManager;
 
 function createWindow(): void {
   // Create the browser window.
@@ -23,131 +19,6 @@ function createWindow(): void {
       sandbox: false
     }
   })
-
-  // Create menu template
-  const menuTemplate = [
-    {
-      label: 'File',
-      submenu: [
-        {
-          label: 'New Chat',
-          accelerator: 'CmdOrCtrl+N',
-          click: () => {
-            mainWindow.webContents.send('new-chat');
-          }
-        },
-        { type: 'separator' },
-        {
-          label: 'Save Chat',
-          accelerator: 'CmdOrCtrl+S',
-          click: () => {
-            mainWindow.webContents.send('save-chat');
-          }
-        },
-        {
-          label: 'Export Chat',
-          submenu: [
-            { label: 'As Text' },
-            { label: 'As HTML' },
-            { label: 'As Markdown' }
-          ]
-        },
-        { type: 'separator' },
-        {
-          label: 'Settings',
-          accelerator: 'CmdOrCtrl+,',
-          click: () => {
-            mainWindow.webContents.send('open-settings');
-          }
-        },
-        { type: 'separator' },
-        { role: 'quit' }
-      ]
-    },
-    {
-      label: 'Edit',
-      submenu: [
-        { role: 'undo' },
-        { role: 'redo' },
-        { type: 'separator' },
-        { role: 'cut' },
-        { role: 'copy' },
-        { role: 'paste' },
-        { role: 'delete' },
-        { type: 'separator' },
-        { role: 'selectAll' }
-      ]
-    },
-    {
-      label: 'View',
-      submenu: [
-        { role: 'reload' },
-        { role: 'forceReload' },
-        { role: 'toggleDevTools' },
-        { type: 'separator' },
-        { role: 'resetZoom' },
-        { role: 'zoomIn' },
-        { role: 'zoomOut' },
-        { type: 'separator' },
-        { role: 'togglefullscreen' }
-      ]
-    },
-    {
-      label: 'Chat',
-      submenu: [
-        {
-          label: 'Agent Mode',
-          accelerator: 'CmdOrCtrl+Shift+I',
-          click: () => {
-            mainWindow.webContents.send('switch-mode', 'agent');
-          }
-        },
-        {
-          label: 'Ask Mode',
-          accelerator: 'CmdOrCtrl+Shift+A',
-          click: () => {
-            mainWindow.webContents.send('switch-mode', 'ask');
-          }
-        },
-        {
-          label: 'Edit Mode',
-          accelerator: 'CmdOrCtrl+Shift+E',
-          click: () => {
-            mainWindow.webContents.send('switch-mode', 'edit');
-          }
-        },
-        { type: 'separator' },
-        {
-          label: 'Clear Chat',
-          accelerator: 'CmdOrCtrl+Shift+C',
-          click: () => {
-            mainWindow.webContents.send('clear-chat');
-          }
-        }
-      ]
-    },
-    {
-      label: 'Help',
-      submenu: [
-        {
-          label: 'About',
-          click: async () => {
-            await shell.openExternal('https://github.com/electron/electron')
-          }
-        },
-        {
-          label: 'Documentation',
-          click: async () => {
-            await shell.openExternal('https://www.electronjs.org/docs')
-          }
-        }
-      ]
-    }
-  ]
-
-  // Set the application menu
-  const menu = Menu.buildFromTemplate(menuTemplate);
-  Menu.setApplicationMenu(menu);
 
   mainWindow.on('ready-to-show', () => {
     mainWindow.show()
@@ -181,33 +52,25 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  // IPC test
-  ipcMain.on('ping', () => console.log('pong'))
-
-  createWindow()
-
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the
     // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
 
-  // Initialize MCP Manager with default config path
-  // mcpManager = new McpManager();
+  // IPC test
+  ipcMain.on('ping', () => console.log('pong'))
 
-  // setupIpcHandlers(ipcMain, mcpManager);
-
-  createWindow();
+  createWindow()
 })
 
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
 // explicitly with Cmd + Q.
 app.on('window-all-closed', () => {
+  // Close the database connection before quitting
+
   if (process.platform !== 'darwin') {
     app.quit()
   }
 })
-
-// In this file you can include the rest of your app"s specific main process
-// code. You can also put them in separate files and require them here.

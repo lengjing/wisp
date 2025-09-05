@@ -1,449 +1,248 @@
-import React, { useState, useEffect } from 'react';
-import { useAppContext } from '../contexts/AppContext';
-import ChatHeader from './ChatHeader';
-import ChatInput from './ChatInput';
-import ChatMessages from './ChatMessages';
+import React, { useState, useEffect, useRef } from 'react';
 import {
-  makeStyles,
-  shorthands
+  Button,
+  Dropdown,
+  Option,
+  Textarea,
+  Tooltip,
+  Menu,
+  MenuTrigger,
+  MenuPopover,
+  MenuList,
+  MenuItem,
+  Divider,
+  Avatar,
+  Text
 } from '@fluentui/react-components';
-import { ChatMessage } from '@shared/types/message';
-import { ChatSession, ChatSessionWithMessages } from '../services/SessionService';
+import {
+  Send24Regular,
+  Bot24Regular,
+  Person24Regular,
+  MoreHorizontal24Regular,
+  History24Regular,
+  Delete24Regular,
+  Dismiss24Regular,
+  ChevronDown24Regular
+} from '@fluentui/react-icons';
+import ChatMessages from './ChatMessages';
+import ChatHeader from './ChatHeader';
+import { ChatMessage, UIMessage } from '@shared/types';
+import './Chat.css';
+import QuickInput from './QuickInput';
 
-interface Message {
-  id: string;
-  content: string;
-  role: 'user' | 'assistant' | 'system';
-  timestamp: Date;
-  agent?: string;
-  status?: 'optimizing' | 'working' | 'done';
-}
+const Chat: React.FC = () => {
+  const [messages, setMessages] = useState<UIMessage[]>([]);
+  const [inputValue, setInputValue] = useState('');
+  const [selectedAgent, setSelectedAgent] = useState('Ask');
+  const [selectedModel, setSelectedModel] = useState('gpt-4');
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-interface ChatProps {
-  style?: React.CSSProperties;
-}
+  // Agent options
+  const agentOptions = [
+    { key: 'ask', label: 'Ask' },
+    { key: 'agent', label: 'Agent' },
+    { key: 'edit', label: 'Edit' },
+    { key: 'configure', label: 'Configure' }
+  ];
 
-const useStyles = makeStyles({
-  container: {
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100%',
-    width: '100%',
-  },
-});
+  // Model options
+  const modelOptions = [
+    { key: 'gpt-4', label: 'GPT-4' },
+    { key: 'gpt-3.5', label: 'GPT-3.5 Turbo' },
+    { key: 'claude', label: 'Claude 3' },
+    { key: 'gemini', label: 'Gemini Pro' }
+  ];
 
-const Chat: React.FC<ChatProps> = ({ style }) => {
-  const styles = useStyles();
-  const {
-    chatAgentService,
-    terminalService,
-    sessionService,
-    sessions,
-    setSessions,
-    currentSessionId,
-    setCurrentSessionId
-  } = useAppContext();
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [selectedAgent, setSelectedAgent] = useState<string>('agent');
-  const [agents, setAgents] = useState<any[]>([]);
-  const [isWorking, setIsWorking] = useState(false);
-
-  // Load agents on component mount
+  // Adjust textarea height based on content
   useEffect(() => {
-    setAgents(chatAgentService.getAgents());
-  }, [chatAgentService]);
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 200)}px`;
+    }
+  }, [inputValue]);
 
-  // Load messages when currentSessionId changes
-  useEffect(() => {
-    const loadSessionMessages = async () => {
-      if (currentSessionId) {
-        try {
-          if (window.api?.ipcRenderer?.invoke) {
-            const sessionWithMessages = await window.api.ipcRenderer.invoke('session:get-with-messages', currentSessionId) as ChatSessionWithMessages | null;
-            if (sessionWithMessages) {
-              // Convert ChatMessage to Message
-              const convertedMessages = sessionWithMessages.messages.map(msg => ({
-                id: msg.id,
-                content: msg.content,
-                role: msg.role,
-                timestamp: new Date(msg.timestamp), // Convert string to Date
-                agent: 'agent' // Default agent, could be stored in session
-              }));
-              setMessages(convertedMessages);
-            }
-          }
-        } catch (error) {
-          console.error('Failed to load session messages:', error);
-        }
-      } else {
-        setMessages([]);
-      }
-    };
+  // Scroll to bottom of messages
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-    loadSessionMessages();
-  }, [currentSessionId]);
-
-  // Handle keyboard shortcuts for agent selection
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      // Ctrl+Shift+I for Agent mode
-      if (event.ctrlKey && event.shiftKey && event.key === 'I') {
-        setSelectedAgent('agent');
-        event.preventDefault();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
-
-  // Handle menu events
-  useEffect(() => {
-    const handleNewChat = async () => {
-      // Save current session if it has messages
-      if (messages.length > 0 && currentSessionId) {
-        try {
-          // Convert Message to ChatMessage
-          const chatMessages: ChatMessage[] = messages.map(msg => ({
-            id: msg.id,
-            content: msg.content,
-            role: msg.role,
-            timestamp: msg.timestamp.toISOString(), // Convert Date to string
-            tools: [],
-            resources: []
-          }));
-
-          // Add messages to existing session
-          await sessionService.addMessagesToSession(currentSessionId, chatMessages);
-
-          // Update sessions list
-          const updatedSessions = await sessionService.getAllSessions();
-          setSessions(updatedSessions);
-        } catch (error) {
-          console.error('Failed to save session:', error);
-        }
-      }
-
-      // Start a new chat
-      setMessages([]);
-      setCurrentSessionId(null);
-    };
-
-    const handleSaveChat = async () => {
-      // Logic to save chat
-      if (messages.length > 0) {
-        try {
-          if (currentSessionId) {
-            // Add messages to existing session
-            const chatMessages: ChatMessage[] = messages.map(msg => ({
-              id: msg.id,
-              content: msg.content,
-              role: msg.role,
-              timestamp: msg.timestamp.toISOString(), // Convert Date to string
-              tools: [],
-              resources: []
-            }));
-
-            await sessionService.addMessagesToSession(currentSessionId, chatMessages);
-
-            // Update sessions list
-            const updatedSessions = await sessionService.getAllSessions();
-            setSessions(updatedSessions);
-          } else {
-            // Convert Message to ChatMessage
-            const chatMessages: ChatMessage[] = messages.map(msg => ({
-              id: msg.id,
-              content: msg.content,
-              role: msg.role,
-              timestamp: msg.timestamp.toISOString(), // Convert Date to string
-              tools: [],
-              resources: []
-            }));
-
-            // Create a new session
-            const newSession = await sessionService.createSession(chatMessages);
-
-            // Update sessions list
-            const updatedSessions = await sessionService.getAllSessions();
-            setSessions(updatedSessions);
-            setCurrentSessionId(newSession.id);
-          }
-          console.log('Chat saved');
-          alert('Chat saved');
-        } catch (error) {
-          console.error('Failed to save session:', error);
-        }
-      }
-    };
-
-    const handleOpenSettings = () => {
-      // Logic to open settings
-      console.log('Opening settings...');
-      alert('Settings would open here');
-    };
-
-    const handleClearChat = () => {
-      setMessages([]);
-      setCurrentSessionId(null);
-    };
-
-    const handleSwitchMode = (mode: string) => {
-      setSelectedAgent(mode);
-    };
-
-    // Add event listeners for menu events
-    const removeNewChatListener = window.api?.ipcRenderer?.on('new-chat', handleNewChat);
-    const removeSaveChatListener = window.api?.ipcRenderer?.on('save-chat', handleSaveChat);
-    const removeOpenSettingsListener = window.api?.ipcRenderer?.on('open-settings', handleOpenSettings);
-    const removeClearChatListener = window.api?.ipcRenderer?.on('clear-chat', handleClearChat);
-    const removeSwitchModeListener = window.api?.ipcRenderer?.on('switch-mode', handleSwitchMode);
-
-    // Cleanup
-    return () => {
-      // Call the cleanup functions returned by the on() method
-      if (removeNewChatListener) removeNewChatListener();
-      if (removeSaveChatListener) removeSaveChatListener();
-      if (removeOpenSettingsListener) removeOpenSettingsListener();
-      if (removeClearChatListener) removeClearChatListener();
-      if (removeSwitchModeListener) removeSwitchModeListener();
-    };
-  }, [messages, currentSessionId, sessionService, setSessions, setCurrentSessionId]);
-
-  const handleSend = async (message: string) => {
-    setIsWorking(true);
+  // Handle sending a message
+  const handleSend = () => {
+    if (inputValue.trim() === '') return;
 
     // Add user message
-    const userMessage: Message = {
+    const userMessage: UIMessage = {
       id: Date.now().toString(),
-      content: message,
+      content: inputValue,
       role: 'user',
       timestamp: new Date(),
       agent: selectedAgent
     };
 
-    const newMessages = [...messages, userMessage];
-    setMessages(newMessages);
+    setMessages(prev => [...prev, userMessage]);
+    setInputValue('');
 
-    // Handle special commands
-    if (message.startsWith('/')) {
-      await handleSpecialCommand(message);
-      setIsWorking(false);
-      return;
+    // Save to database
+    if (window.api) {
+      window.api.ipcRenderer.invoke('save-message', userMessage);
     }
 
-    // Show working state
-    const workingMessage: Message = {
-      id: (Date.now() + 1).toString(),
-      content: '',
-      role: 'assistant',
-      timestamp: new Date(),
-      agent: selectedAgent,
-      status: 'working'
-    };
-
-    const workingMessages = [...newMessages, workingMessage];
-    setMessages(workingMessages);
-
-    // Get AI response based on selected agent
-    try {
-      // Simulate "Optimizing tool selection..." status
-      const optimizingMessage: Message = {
+    // Simulate AI response after a short delay
+    setTimeout(() => {
+      const aiMessage: UIMessage = {
         id: (Date.now() + 1).toString(),
-        content: '',
-        role: 'assistant',
-        timestamp: new Date(),
-        agent: selectedAgent,
-        status: 'optimizing'
-      };
-
-      const optimizingMessages = [...newMessages, optimizingMessage];
-      setMessages(optimizingMessages);
-
-      // Wait for "optimization" to complete
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      const response = await chatAgentService.sendMessage(selectedAgent, message);
-
-      // Final response
-      const aiMessage: Message = {
-        id: (Date.now() + 2).toString(),
-        content: response,
-        role: 'assistant',
-        timestamp: new Date(),
-        agent: selectedAgent,
-        status: 'done'
-      };
-
-      const finalMessages = [...newMessages, aiMessage];
-      setMessages(finalMessages);
-
-      // Auto-save the chat after each message
-      try {
-        if (currentSessionId) {
-          // Add messages to existing session
-          const chatMessages: ChatMessage[] = finalMessages.map(msg => ({
-            id: msg.id,
-            content: msg.content,
-            role: msg.role,
-            timestamp: msg.timestamp.toISOString(), // Convert Date to string
-            tools: [],
-            resources: []
-          }));
-
-          await sessionService.addMessagesToSession(currentSessionId, chatMessages);
-
-          // Update sessions list
-          const updatedSessions = await sessionService.getAllSessions();
-          setSessions(updatedSessions);
-        } else {
-          // Convert Message to ChatMessage
-          const chatMessages: ChatMessage[] = finalMessages.map(msg => ({
-            id: msg.id,
-            content: msg.content,
-            role: msg.role,
-            timestamp: msg.timestamp.toISOString(), // Convert Date to string
-            tools: [],
-            resources: []
-          }));
-
-          // Create a new session
-          const newSession = await sessionService.createSession(chatMessages);
-
-          // Update sessions list
-          const updatedSessions = await sessionService.getAllSessions();
-          setSessions(updatedSessions);
-          setCurrentSessionId(newSession.id);
-        }
-      } catch (error) {
-        console.error('Failed to save session:', error);
-      }
-    } catch (error) {
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: 'Sorry, I encountered an error processing your request.',
+        content: `This is a simulated response to your message: "${inputValue}". In a real implementation, this would be connected to an AI model.`,
         role: 'assistant',
         timestamp: new Date(),
         agent: selectedAgent
       };
+      setMessages(prev => [...prev, aiMessage]);
 
-      const errorMessages = [...newMessages, errorMessage];
-      setMessages(errorMessages);
-    } finally {
-      setIsWorking(false);
+      // Save AI response to database
+      if (window.api) {
+        window.api.ipcRenderer.invoke('save-message', aiMessage);
+      }
+    }, 1000);
+  };
+
+  // Handle key press in input
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
     }
   };
 
-  const handleSpecialCommand = async (command: string) => {
-    const commandParts = command.substring(1).split(' ');
-    const commandName = commandParts[0];
-    const commandArgs = commandParts.slice(1).join(' ');
+  // Clear chat history
+  const clearHistory = async () => {
+    setMessages([]);
 
+    // Clear from database
     try {
-      let response = '';
-
-      switch (commandName) {
-        case 'terminal':
-        case 'explain':
-          response = await terminalService.explainTerminalCommand(commandArgs);
-          break;
-        case 'fix':
-          const fixes = await terminalService.generateTerminalFixes(commandArgs);
-          response = `Here are some suggestions to fix the issue with "${commandArgs}":\n\n${fixes.map((fix, i) => `${i + 1}. ${fix}`).join('\n')}`;
-          break;
-        case 'commit':
-          response = await terminalService.generateCommitMessage(commandArgs);
-          response = `Here's a suggested commit message:\n\n${response}`;
-          break;
-        case 'clear':
-          setMessages([]);
-          return;
-        case 'generate':
-          response = `I'll generate code based on your request: ${commandArgs}\n\nHere's a sample implementation:\n\n\`\`\`typescript\n// Your generated code would go here\nconsole.log("Hello, world!");\n\`\`\``;
-          break;
-        case 'test':
-          response = `I'll generate unit tests for: ${commandArgs}\n\nHere's a sample test:\n\n\`\`\`typescript\ndescribe('${commandArgs}', () => {\n  it('should work correctly', () => {\n    // Your test implementation\n    expect(true).toBe(true);\n  });\n});\n\`\`\``;
-          break;
-        case 'refactor':
-          response = `I'll help refactor your code: ${commandArgs}\n\nHere are some suggestions:\n1. Extract complex logic into separate functions\n2. Use more descriptive variable names\n3. Remove any duplicate code\n4. Consider using design patterns where appropriate`;
-          break;
-        default:
-          response = `Unknown command: ${commandName}. Available commands: /terminal, /explain, /fix, /commit, /clear, /generate, /test, /refactor`;
-      }
-
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: response,
-        role: 'assistant',
-        timestamp: new Date(),
-        agent: 'terminal'
-      };
-      const updatedMessages = [...messages, aiMessage];
-      setMessages(updatedMessages);
-
-      // Auto-save the chat after each command
-      try {
-        if (currentSessionId) {
-          // Add messages to existing session
-          const chatMessages: ChatMessage[] = updatedMessages.map(msg => ({
-            id: msg.id,
-            content: msg.content,
-            role: msg.role,
-            timestamp: msg.timestamp.toISOString(), // Convert Date to string
-            tools: [],
-            resources: []
-          }));
-
-          await sessionService.addMessagesToSession(currentSessionId, chatMessages);
-
-          // Update sessions list
-          const updatedSessions = await sessionService.getAllSessions();
-          setSessions(updatedSessions);
-        } else {
-          // Convert Message to ChatMessage
-          const chatMessages: ChatMessage[] = updatedMessages.map(msg => ({
-            id: msg.id,
-            content: msg.content,
-            role: msg.role,
-            timestamp: msg.timestamp.toISOString(), // Convert Date to string
-            tools: [],
-            resources: []
-          }));
-
-          // Create a new session
-          const newSession = await sessionService.createSession(chatMessages);
-
-          // Update sessions list
-          const updatedSessions = await sessionService.getAllSessions();
-          setSessions(updatedSessions);
-          setCurrentSessionId(newSession.id);
-        }
-      } catch (error) {
-        console.error('Failed to save session:', error);
+      if (window.api) {
+        await window.api.ipcRenderer.invoke('clear-messages');
       }
     } catch (error) {
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: `Sorry, I encountered an error processing the command: ${command}`,
-        role: 'assistant',
-        timestamp: new Date(),
-        agent: 'terminal'
-      };
-      setMessages(prev => [...prev, errorMessage]);
+      console.error('Failed to clear messages from database:', error);
     }
   };
 
+  // Load chat history from database
+  useEffect(() => {
+    const loadMessages = async () => {
+      try {
+        if (window.api) {
+          const result = await window.api.ipcRenderer.invoke('get-messages');
+          if (result.success) {
+            setMessages(result.messages);
+          } else {
+            console.error('Failed to load messages:', result.error);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to load messages from database:', error);
+      }
+    };
+
+    loadMessages();
+  }, []);
+
+  // Scroll to bottom when messages change
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
   return (
-    <div className={styles.container} style={style} role="main" aria-label="Chat interface">
-      <ChatHeader />
-      <ChatMessages messages={messages} />
-      <ChatInput
-        onSend={handleSend}
-        isWorking={isWorking}
+    <div className="chat-container">
+      {/* <ChatHeader
         selectedAgent={selectedAgent}
         onAgentChange={setSelectedAgent}
-      />
+        agentOptions={agentOptions}
+      /> */}
+
+      <div className="chat-messages-container">
+        <ChatMessages
+          messages={messages}
+          selectedAgent={selectedAgent}
+        />
+        <div ref={messagesEndRef} />
+      </div>
+
+      <div className="chat-input-container">
+        <div className='chat-input-attachments'>
+
+        </div>
+        <div className="chat-input-area">
+          <Textarea
+            ref={textareaRef}
+            placeholder="Ask a question (@ to add context, / for commands)"
+            value={inputValue}
+            onChange={(e, data) => setInputValue(data.value)}
+            onKeyDown={handleKeyPress}
+            className="chat-input"
+            rows={1}
+          />
+
+        </div>
+        <div className="chat-input-toolbar">
+          <Dropdown
+            size='small'
+            value={modelOptions.find(opt => opt.key === selectedModel)?.label || modelOptions[0].label}
+            selectedOptions={[selectedModel]}
+            onOptionSelect={(e, data) => setSelectedModel(data.optionValue || 'gpt-4')}
+            className="model-selector"
+          >
+            {modelOptions.map(option => (
+              <Option key={option.key} value={option.key}>
+                {option.label}
+              </Option>
+            ))}
+          </Dropdown>
+
+          <div className="toolbar-actions">
+            <Button
+            icon={<Send24Regular />}
+            onClick={handleSend}
+            disabled={inputValue.trim() === ''}
+            className="send-button"
+            appearance="primary"
+          />
+            <Menu>
+              <MenuTrigger>
+                <Button
+                  icon={<MoreHorizontal24Regular />}
+                  appearance="subtle"
+                  className="toolbar-button"
+                />
+              </MenuTrigger>
+              <MenuPopover>
+                <MenuList>
+                  <MenuItem icon={<History24Regular />} onClick={() => setIsHistoryOpen(!isHistoryOpen)}>
+                    {isHistoryOpen ? 'Hide History' : 'Show History'}
+                  </MenuItem>
+                  <MenuItem icon={<Delete24Regular />} onClick={clearHistory}>
+                    Clear Chat
+                  </MenuItem>
+                  <Divider />
+                  <MenuItem icon={<Dismiss24Regular />}>
+                    Close
+                  </MenuItem>
+                </MenuList>
+              </MenuPopover>
+            </Menu>
+          </div>
+        </div>
+      </div>
+
+      <QuickInput items={[
+        { label: 'Document 1' },
+        { label: 'Image 1' },
+        { label: 'Code Snippet' },
+        { type: 'separator' },
+        { label: 'Spreadsheet' },
+      ]}></QuickInput>
     </div>
   );
 };
