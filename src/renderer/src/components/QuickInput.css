@@ -1,141 +1,105 @@
-.quick-input-container {
+.quick-input {
   position: fixed;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 600px;
   max-width: 90vw;
-  background-color: #1e1e1e;
-  border: 1px solid #3c3c3c;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  background-color: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-widget-border);
+  box-shadow: 0 4px 8px var(--vscode-widget-shadow);
   z-index: 1000;
-  margin-top: 10vh;
+  margin-top: 2vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  max-height: 80vh;
 }
 
 .quick-input-header {
   padding: 8px 12px;
-  border-bottom: 1px solid #3c3c3c;
-  background-color: #2d2d2d;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  /* border-bottom: 1px solid var(--vscode-panel-border); */
 }
 
 .quick-input-title {
   font-size: 14px;
   font-weight: 600;
-  color: #cccccc;
-  flex: 1;
-}
-
-.quick-input-progress {
-  height: 2px;
-  background-color: #3c3c3c;
-  width: 100%;
-}
-
-.quick-input-progress-bar {
-  height: 100%;
-  background-color: #0078d4;
-  width: 0%;
-  transition: width 0.2s ease;
-}
-
-.quick-input-body {
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.quick-input-input-container {
-  position: relative;
-}
-
-.quick-input-input {
-  width: 100%;
-  background-color: #3c3c3c;
-  color: #cccccc;
-  border: 1px solid #3c3c3c;
-  border-radius: 4px;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 13px;
-  box-sizing: border-box;
-}
-
-.quick-input-input:focus {
-  outline: 1px solid #0078d4;
-  border-color: #0078d4;
-}
-
-.quick-input-filter-container {
-  display: flex;
-  align-items: center;
-  padding: 4px 8px;
-  background-color: #3c3c3c;
-  border-radius: 4px;
-  margin-top: 4px;
-}
-
-.quick-input-filter-text {
-  font-size: 12px;
-  color: #aaaaaa;
-  margin-right: 8px;
-}
-
-.quick-input-filter-button {
-  background: none;
-  border: none;
-  color: #cccccc;
-  cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 2px;
-  font-size: 12px;
-}
-
-.quick-input-filter-button:hover {
-  background-color: #555555;
-}
-
-.quick-input-list-container {
-  max-height: 300px;
-  overflow-y: auto;
-  border: 1px solid #3c3c3c;
-  border-radius: 4px;
-  background-color: #2d2d2d;
-}
-
-.quick-input-list {
-  list-style: none;
+  color: var(--vscode-foreground);
   margin: 0;
   padding: 0;
 }
 
+.quick-input-step {
+  color: var(--vscode-descriptionForeground);
+  font-weight: normal;
+}
+
+.quick-input-prompt {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
+  margin: 4px 0 0 0;
+  padding: 0;
+}
+
+.quick-input-input-container {
+  padding: 8px;
+  /* border-bottom: 1px solid var(--vscode-panel-border); */
+}
+
+.quick-input-input {
+  width: 100%;
+  padding: 6px 8px;
+  background-color: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border);
+  color: var(--vscode-input-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: 13px;
+}
+
+.quick-input-input:focus {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+.quick-input-input.invalid {
+  border-color: var(--vscode-inputValidation-errorBorder);
+  background-color: var(--vscode-inputValidation-errorBackground);
+}
+
+.quick-input-validation {
+  color: var(--vscode-errorForeground);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.quick-input-list {
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  flex: 1;
+}
+
 .quick-input-item {
-  padding: 6px 12px;
+  padding: 6px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
+  color: var(--vscode-foreground);
   font-size: 13px;
-  color: #cccccc;
+  font-family: var(--vscode-font-family);
 }
 
-.quick-input-item:hover {
-  background-color: #3c3c3c;
+.quick-input-item:hover,
+.quick-input-item.selected {
+  background-color: var(--vscode-list-hoverBackground);
 }
 
 .quick-input-item.selected {
-  background-color: #0078d4;
-  color: white;
+  background-color: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
 }
 
 .quick-input-item-icon {
+  margin-right: 8px;
   width: 16px;
   height: 16px;
   display: flex;
@@ -143,108 +107,58 @@
   justify-content: center;
 }
 
-.quick-input-item-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
 .quick-input-item-label {
-  font-weight: 500;
+  flex: 1;
 }
 
 .quick-input-item-description {
+  color: var(--vscode-descriptionForeground);
   font-size: 12px;
-  color: #aaaaaa;
-  margin-top: 2px;
-}
-
-.quick-input-item.selected .quick-input-item-description {
-  color: rgba(255, 255, 255, 0.7);
+  margin-left: 8px;
 }
 
 .quick-input-item-detail {
-  font-size: 12px;
-  color: #888888;
-  text-align: right;
-}
-
-.quick-input-item.selected .quick-input-item-detail {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.quick-input-separator {
-  height: 1px;
-  background-color: #3c3c3c;
-  margin: 4px 0;
-}
-
-.quick-input-separator-label {
-  padding: 4px 12px;
+  color: var(--vscode-descriptionForeground);
   font-size: 11px;
-  font-weight: 600;
-  color: #888888;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.quick-input-buttons {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 8px 0;
-}
-
-.quick-input-button {
-  padding: 6px 12px;
-  background-color: #0078d4;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.quick-input-button:hover {
-  background-color: #106ebe;
-}
-
-.quick-input-button.secondary {
-  background-color: #2d2d2d;
-  color: #cccccc;
-}
-
-.quick-input-button.secondary:hover {
-  background-color: #3c3c3c;
-}
-
-.quick-input-button:disabled {
-  background-color: #3c3c3c;
-  color: #666666;
-  cursor: not-allowed;
+  margin-left: 8px;
 }
 
 .quick-input-empty {
-  padding: 20px;
+  padding: 16px 12px;
   text-align: center;
-  color: #888888;
+  color: var(--vscode-descriptionForeground);
   font-size: 13px;
+  font-style: italic;
 }
 
-/* VS Code style scrollbar */
-.quick-input-list-container::-webkit-scrollbar {
-  width: 14px;
-  height: 14px;
+.quick-input-footer {
+  padding: 8px;
 }
 
-.quick-input-list-container::-webkit-scrollbar-thumb {
-  background: #3c3c3c;
+.quick-input-hints {
+  display: flex;
+  justify-content: space-between;
 }
 
-.quick-input-list-container::-webkit-scrollbar-thumb:hover {
-  background: #555;
+.quick-input-hint {
+  font-size: 12px;
+  color: var(--vscode-descriptionForeground);
 }
 
-.quick-input-list-container::-webkit-scrollbar-track {
-  background: transparent;
+/* Scrollbar styling */
+.quick-input-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.quick-input-list::-webkit-scrollbar-track {
+  background: var(--vscode-scrollbarSlider-background);
+}
+
+.quick-input-list::-webkit-scrollbar-thumb {
+  background: var(--vscode-scrollbarSlider-activeBackground);
+  border-radius: 5px;
+}
+
+.quick-input-list::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground);
 }

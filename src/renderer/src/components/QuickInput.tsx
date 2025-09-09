@@ -1,343 +1,264 @@
-import React, { useState, useEffect, useRef, KeyboardEvent } from 'react';
-import { Button, Input, Text } from '@fluentui/react-components';
-import { CheckmarkRegular, ChevronRightRegular, SearchRegular } from '@fluentui/react-icons';
+import React, { useState, useEffect, useRef } from 'react';
 import './QuickInput.css';
 
-// Define types for QuickInput
-interface QuickPickItem {
+export interface QuickPickItem {
   label: string;
   description?: string;
   detail?: string;
-  icon?: React.ReactNode;
-  picked?: boolean;
+  icon?: string;
   alwaysShow?: boolean;
+  // For multi-step input - can return items for another selection or a string for text input
+  onSelected?: () => Promise<QuickPickItem[] | { input: string; placeholder?: string; escHint?: string; enterHint?: string } | void>;
+  // Hint texts for input mode
+  inputEscHint?: string;
+  inputEnterHint?: string;
 }
-
-interface QuickPickSeparator {
-  type: 'separator';
-  label?: string;
-}
-
-type QuickPickItemOrSeparator = QuickPickItem | QuickPickSeparator;
 
 interface QuickInputProps {
   title?: string;
   placeholder?: string;
-  items?: QuickPickItemOrSeparator[];
-  canSelectMany?: boolean;
-  matchOnDescription?: boolean;
-  matchOnDetail?: boolean;
-  onDidAccept?: (selectedItems: QuickPickItem[]) => void;
-  onDidChangeSelection?: (selectedItems: QuickPickItem[]) => void;
+  items: QuickPickItem[];
+  onDidAccept?: (item: QuickPickItem, inputValue?: string) => void;
+  onDidChangeValue?: (value: string) => void;
   onDidHide?: () => void;
-  onCancel?: () => void;
+  canSelectMany?: boolean;
+  step?: number;
+  totalSteps?: number;
   value?: string;
-  buttons?: Array<{ icon: React.ReactNode; tooltip?: string }>;
+  prompt?: string;
+  validationMessage?: string;
+  escHint?: string;
+  enterHint?: string;
 }
 
 const QuickInput: React.FC<QuickInputProps> = ({
   title = 'Quick Pick',
   placeholder = 'Type to search',
   items = [],
-  canSelectMany = false,
-  matchOnDescription = false,
-  matchOnDetail = false,
   onDidAccept,
-  onDidChangeSelection,
+  onDidChangeValue,
   onDidHide,
-  onCancel,
+  canSelectMany = false,
+  step,
+  totalSteps,
   value = '',
-  buttons = []
+  prompt,
+  validationMessage,
+  escHint = 'press ESC to cancel',
+  enterHint = 'press Enter to confirm'
 }) => {
   const [inputValue, setInputValue] = useState(value);
-  const [selectedItems, setSelectedItems] = useState<QuickPickItem[]>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [filteredItems, setFilteredItems] = useState<QuickPickItemOrSeparator[]>(items);
+  const [filteredItems, setFilteredItems] = useState<QuickPickItem[]>(items);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+  const [inputItems, setInputItems] = useState<QuickPickItem[]>(items);
+  const [validationError, setValidationError] = useState(validationMessage);
+  const [inputMode, setInputMode] = useState<'list' | 'text'>('list');
+  const [inputPrompt, setInputPrompt] = useState('');
+  const [inputPlaceholder, setInputPlaceholder] = useState(placeholder);
+  const [inputEscHint, setInputEscHint] = useState(escHint);
+  const [inputEnterHint, setInputEnterHint] = useState(enterHint);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
+  // Add global ESC key listener
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        hide();
+      }
+    };
+
+    // Add event listener to document
+    document.addEventListener('keydown', handleGlobalKeyDown);
+
+    // Cleanup function to remove event listener
+    return () => {
+      document.removeEventListener('keydown', handleGlobalKeyDown);
+    };
+  }, []);
+
+  // Focus the input when component mounts or when inputMode changes
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [inputMode]);
+
   // Filter items based on input value
   useEffect(() => {
-    if (!inputValue) {
-      setFilteredItems(items);
-      return;
+    if (inputMode === 'list') {
+      const filtered = inputItems.filter(item =>
+        item.alwaysShow ||
+        item.label.toLowerCase().includes(inputValue.toLowerCase()) ||
+        (item.description && item.description.toLowerCase().includes(inputValue.toLowerCase())) ||
+        (item.detail && item.detail.toLowerCase().includes(inputValue.toLowerCase()))
+      );
+
+      setFilteredItems(filtered);
+      setSelectedIndex(0);
     }
 
-    const filtered = items.filter(item => {
-      if ('type' in item && item.type === 'separator') {
-        return true;
-      }
-
-      const quickItem = item as QuickPickItem;
-      const searchText = inputValue.toLowerCase();
-
-      // Check label
-      if (quickItem.label.toLowerCase().includes(searchText)) {
-        return true;
-      }
-
-      // Check description if enabled
-      if (matchOnDescription && quickItem.description && quickItem.description.toLowerCase().includes(searchText)) {
-        return true;
-      }
-
-      // Check detail if enabled
-      if (matchOnDetail && quickItem.detail && quickItem.detail.toLowerCase().includes(searchText)) {
-        return true;
-      }
-
-      return false;
-    });
-
-    setFilteredItems(filtered);
-
-    // Reset active index when filtering
-    setActiveIndex(0);
-  }, [inputValue, items, matchOnDescription, matchOnDetail]);
+    if (onDidChangeValue) {
+      onDidChangeValue(inputValue);
+    }
+  }, [inputValue, inputItems, inputMode, onDidChangeValue]);
 
   // Handle keyboard navigation
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Escape') {
-      onCancel?.();
-      onDidHide?.();
-      return;
-    }
-
-    if (e.key === 'Enter') {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (inputMode === 'list') {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedIndex(prev => Math.min(prev + 1, Math.max(0, filteredItems.length - 1)));
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedIndex(prev => Math.max(0, prev - 1));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (filteredItems.length > 0 && selectedIndex < filteredItems.length) {
+          handleItemSelect(filteredItems[selectedIndex]);
+        }
+      }
+    } else if (inputMode === 'text' && e.key === 'Enter') {
       e.preventDefault();
-      if (filteredItems.length > 0) {
-        const activeItem = getActiveItem();
-        if (activeItem) {
-          handleItemSelect(activeItem);
-        } else if (selectedItems.length > 0) {
-          onDidAccept?.(selectedItems);
-          onDidHide?.();
-        }
+      // In text input mode, accept the input value
+      if (onDidAccept) {
+        onDidAccept({ label: 'Custom Input' }, inputValue);
       }
-      return;
-    }
-
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      moveSelection(1);
-      return;
-    }
-
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      moveSelection(-1);
-      return;
-    }
-
-    if (e.key === ' ') {
-      if (canSelectMany && filteredItems.length > 0) {
-        const activeItem = getActiveItem();
-        if (activeItem) {
-          e.preventDefault();
-          toggleItemSelection(activeItem);
-        }
+      if (!canSelectMany) {
+        hide();
       }
     }
-  };
-
-  // Get the currently active item
-  const getActiveItem = (): QuickPickItem | null => {
-    if (activeIndex < 0 || activeIndex >= filteredItems.length) return null;
-
-    let currentIndex = 0;
-    for (const item of filteredItems) {
-      if (!('type' in item || item.type === 'separator')) {
-        if (currentIndex === activeIndex) {
-          return item as QuickPickItem;
-        }
-        currentIndex++;
-      }
-    }
-    return null;
-  };
-
-  // Move selection up or down
-  const moveSelection = (direction: number) => {
-    if (filteredItems.length === 0) return;
-
-    let newIndex = activeIndex + direction;
-
-    // Skip separators when moving
-    while (newIndex >= 0 && newIndex < filteredItems.length) {
-      const item = filteredItems[newIndex];
-      if (!('type' in item || item.type === 'separator')) {
-        break;
-      }
-      newIndex += direction;
-    }
-
-    // Wrap around
-    if (newIndex < 0) {
-      newIndex = filteredItems.length - 1;
-      // Skip backwards to find last non-separator
-      while (newIndex >= 0 && ('type' in filteredItems[newIndex] && filteredItems[newIndex].type === 'separator')) {
-        newIndex--;
-      }
-    } else if (newIndex >= filteredItems.length) {
-      newIndex = 0;
-      // Skip forwards to find first non-separator
-      while (newIndex < filteredItems.length && ('type' in filteredItems[newIndex] && filteredItems[newIndex].type === 'separator')) {
-        newIndex++;
-      }
-    }
-
-    if (newIndex >= 0 && newIndex < filteredItems.length) {
-      setActiveIndex(newIndex);
-
-      // Scroll to the active item
-      if (listRef.current) {
-        const listItem = listRef.current.children[newIndex] as HTMLElement;
-        if (listItem) {
-          listItem.scrollIntoView({ block: 'nearest' });
-        }
-      }
-    }
-  };
-
-  // Toggle item selection in multi-select mode
-  const toggleItemSelection = (item: QuickPickItem) => {
-    const isSelected = selectedItems.some(selected => selected.label === item.label);
-    let newSelectedItems: QuickPickItem[];
-
-    if (isSelected) {
-      newSelectedItems = selectedItems.filter(selected => selected.label !== item.label);
-    } else {
-      newSelectedItems = [...selectedItems, item];
-    }
-
-    setSelectedItems(newSelectedItems);
-    onDidChangeSelection?.(newSelectedItems);
   };
 
   // Handle item selection
-  const handleItemSelect = (item: QuickPickItem) => {
-    if (canSelectMany) {
-      toggleItemSelection(item);
+  const handleItemSelect = async (item: QuickPickItem) => {
+    // Check if this item requires additional input
+    if (item.onSelected) {
+      try {
+        const result = await item.onSelected();
+        if (Array.isArray(result)) {
+          // Show new items in the picker
+          setInputItems(result);
+          setFilteredItems(result);
+          setInputValue('');
+          setSelectedIndex(0);
+        } else if (result && typeof result === 'object' && 'input' in result) {
+          // Switch to text input mode
+          setInputMode('text');
+          setInputValue(result.input);
+          setInputPrompt(item.label);
+          setInputPlaceholder(result.placeholder || 'Enter value...');
+          // Set hints from the result or fallback to item hints or defaults
+          setInputEscHint(result.escHint || item.inputEscHint || escHint);
+          setInputEnterHint(result.enterHint || item.inputEnterHint || enterHint);
+        } else {
+          // Simple selection
+          if (onDidAccept) {
+            onDidAccept(item);
+          }
+          if (!canSelectMany) {
+            hide();
+          }
+        }
+      } catch (error) {
+        console.error('Error in item selection:', error);
+      }
     } else {
-      setSelectedItems([item]);
-      onDidChangeSelection?.([item]);
-      onDidAccept?.([item]);
-      onDidHide?.();
+      if (onDidAccept) {
+        onDidAccept(item);
+      }
+      if (!canSelectMany) {
+        hide();
+      }
     }
   };
 
-  // Focus the input when component mounts
+  // Hide the quick input
+  const hide = () => {
+    setIsVisible(false);
+    if (onDidHide) {
+      onDidHide();
+    }
+  };
+
+  // Scroll to selected item
   useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
-
-  // Render item or separator
-  const renderItem = (item: QuickPickItemOrSeparator, index: number) => {
-    if ('type' in item && item.type === 'separator') {
-      return (
-        <div key={index} className="quick-input-separator">
-          {item.label && <div className="quick-input-separator-label">{item.label}</div>}
-        </div>
-      );
+    if (listRef.current && listRef.current.children[selectedIndex]) {
+      const selectedItem = listRef.current.children[selectedIndex] as HTMLElement;
+      selectedItem.scrollIntoView({ block: 'nearest' });
     }
+  }, [selectedIndex]);
 
-    const quickItem = item as QuickPickItem;
-    const isSelected = canSelectMany
-      ? selectedItems.some(selected => selected.label === quickItem.label)
-      : selectedItems.length > 0 && selectedItems[0].label === quickItem.label;
-    const isActive = index === activeIndex;
-
-    return (
-      <li
-        key={index}
-        className={`quick-input-item ${isSelected ? 'selected' : ''} ${isActive ? 'active' : ''}`}
-        onClick={() => handleItemSelect(quickItem)}
-        onMouseEnter={() => setActiveIndex(index)}
-      >
-        <div className="quick-input-item-icon">
-          {canSelectMany ? (
-            isSelected ? <CheckmarkRegular /> : null
-          ) : (
-            quickItem.icon || <ChevronRightRegular />
-          )}
-        </div>
-        <div className="quick-input-item-content">
-          <div className="quick-input-item-label">{quickItem.label}</div>
-          {quickItem.description && (
-            <div className="quick-input-item-description">{quickItem.description}</div>
-          )}
-        </div>
-        {quickItem.detail && (
-          <div className="quick-input-item-detail">{quickItem.detail}</div>
-        )}
-      </li>
-    );
-  };
-
-  // Count non-separator items
-  const nonSeparatorItemCount = items.filter(
-    item => !('type' in item && item.type === 'separator')
-  ).length;
+  if (!isVisible) {
+    return null;
+  }
 
   return (
-    <div className="quick-input-container">
+    <div className="quick-input">
       <div className="quick-input-header">
-        <Text className="quick-input-title">{title}</Text>
-        <div className="quick-input-progress">
-          <div
-            className="quick-input-progress-bar"
-            style={{ width: `${nonSeparatorItemCount > 0 ? (selectedItems.length / nonSeparatorItemCount) * 100 : 0}%` }}
-          />
-        </div>
+        <h2 className="quick-input-title">
+          {inputMode === 'text' ? inputPrompt : title}
+          {step && totalSteps && (
+            <span className="quick-input-step"> ({step}/{totalSteps})</span>
+          )}
+        </h2>
+        {prompt && <p className="quick-input-prompt">{prompt}</p>}
       </div>
 
-      <div className="quick-input-body">
-        <div className="quick-input-input-container">
-          <Input
-            ref={inputRef}
-            className="quick-input-input"
-            placeholder={placeholder}
-            value={inputValue}
-            onChange={(e, data) => setInputValue(data.value)}
-            onKeyDown={handleKeyDown}
-            contentBefore={<SearchRegular />}
-          />
-        </div>
-
-        {filteredItems.length > 0 ? (
-          <div className="quick-input-list-container">
-            <ul ref={listRef} className="quick-input-list">
-              {filteredItems.map((item, index) => renderItem(item, index))}
-            </ul>
-          </div>
-        ) : (
-          <div className="quick-input-empty">
-            <Text>No items found</Text>
-          </div>
+      <div className="quick-input-input-container">
+        <input
+          ref={inputRef}
+          type="text"
+          className={`quick-input-input ${validationError ? 'invalid' : ''}`}
+          placeholder={inputMode === 'text' ? inputPlaceholder : placeholder}
+          value={inputValue}
+          onChange={(e) => {
+            setInputValue(e.target.value);
+            setValidationError(undefined);
+          }}
+          onKeyDown={handleKeyDown}
+        />
+        {validationError && (
+          <div className="quick-input-validation">{validationError}</div>
         )}
-
-        <div className="quick-input-buttons">
-          <Button
-            className="quick-input-button secondary"
-            onClick={() => {
-              onCancel?.();
-              onDidHide?.();
-            }}
-          >
-            Cancel
-          </Button>
-          <Button
-            className="quick-input-button"
-            disabled={selectedItems.length === 0}
-            onClick={() => {
-              onDidAccept?.(selectedItems);
-              onDidHide?.();
-            }}
-          >
-            OK
-          </Button>
-        </div>
       </div>
+
+      {inputMode === 'list' && (
+        <ul ref={listRef} className="quick-input-list">
+          {filteredItems.length === 0 ? (
+            <li className="quick-input-empty">No items found</li>
+          ) : (
+            filteredItems.map((item, index) => (
+              <li
+                key={`${item.label}-${index}`}
+                className={`quick-input-item ${index === selectedIndex ? 'selected' : ''}`}
+                onClick={() => handleItemSelect(item)}
+                onMouseEnter={() => setSelectedIndex(index)}
+              >
+                {item.icon && (
+                  <span className="quick-input-item-icon">{item.icon}</span>
+                )}
+                <span className="quick-input-item-label">{item.label}</span>
+                {item.description && (
+                  <span className="quick-input-item-description">{item.description}</span>
+                )}
+                {item.detail && (
+                  <span className="quick-input-item-detail">{item.detail}</span>
+                )}
+              </li>
+            ))
+          )}
+        </ul>
+      )}
+
+      {inputMode === 'text' && (
+        <div className="quick-input-footer">
+          <div className="quick-input-hints">
+            <span className="quick-input-hint">{`(${inputEscHint} ${inputEnterHint})`}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
